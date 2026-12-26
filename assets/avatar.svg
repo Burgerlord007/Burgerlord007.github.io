@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="avatarTitle">
+  <title id="avatarTitle">รูปโปรไฟล์นักพัฒนา (Developer Avatar Placeholder)</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="32" fill="url(#bgGrad)"/>
+  <circle cx="268" cy="56" r="24" fill="#BFDBFE" opacity="0.7"/>
+  <circle cx="52" cy="264" r="18" fill="#BFDBFE" opacity="0.6"/>
+  <!-- Shoulders -->
+  <path d="M56 320 C56 248 102 218 160 218 C218 218 264 248 264 320 Z" fill="url(#shirtGrad)"/>
+  <!-- Collar detail -->
+  <path d="M134 220 L160 248 L186 220" fill="none" stroke="#93C5FD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Neck -->
+  <rect x="142" y="182" width="36" height="44" rx="16" fill="#E8B898"/>
+  <!-- Head -->
+  <circle cx="160" cy="134" r="58" fill="#F2C8AA"/>
+  <!-- Hair -->
+  <path d="M102 128 C102 84 128 66 160 66 C194 66 218 86 218 128 C210 106 192 98 160 98 C130 98 112 108 102 128 Z" fill="#1E293B"/>
+  <!-- Glasses (clean dev touch) -->
+  <rect x="118" y="122" width="36" height="24" rx="8" fill="#FFFFFF" fill-opacity="0.35" stroke="#0F172A" stroke-width="4"/>
+  <rect x="166" y="122" width="36" height="24" rx="8" fill="#FFFFFF" fill-opacity="0.35" stroke="#0F172A" stroke-width="4"/>
+  <line x1="154" y1="134" x2="166" y2="134" stroke="#0F172A" stroke-width="4"/>
+  <!-- Eyes -->
+  <circle cx="136" cy="134" r="4" fill="#0F172A"/>
+  <circle cx="184" cy="134" r="4" fill="#0F172A"/>
+  <!-- Friendly smile -->
+  <path d="M142 160 Q160 174 178 160" fill="none" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+  <!-- Code badge -->
+  <rect x="206" y="242" width="84" height="44" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="248" y="270" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#1D4ED8">&lt;/&gt;</text>
+</svg>

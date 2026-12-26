@@ -1,2 +1,60 @@
-# Burgerlord007.github.io
-Bilingual Developer Portfolio (Thai / English) on GitHub Pages
+# Developer Portfolio (GitHub Pages — ไทย / English)
+
+เว็บไซต์ Portfolio ส่วนตัวสำหรับโปรแกรมเมอร์และนักพัฒนาเว็บ ออกแบบให้อ่านง่าย สบายตา รองรับทั้ง **ภาษาไทยและภาษาอังกฤษ** โหลดเร็ว และนำขึ้น **GitHub Pages** ได้ฟรีโดยไม่ต้องติดตั้งเครื่องมือเพิ่มเติม
+
+---
+
+## โครงสร้างไฟล์
+
+- `index.html` — หน้าหลักของเว็บไซต์ (ดับเบิลคลิกเปิดดูในเบราว์เซอร์ได้ทันที)
+- `data.js` — **ไฟล์แก้ไขข้อมูลหลัก** (ชื่อ, ประวัติ, ผลงาน, ทักษะ, อีเมล, ลิงก์ GitHub/LinkedIn ทั้งภาษาไทยและอังกฤษ)
+- `styles.css` — ไฟล์กำหนดสี ขนาดตัวอักษร และการจัดวางหน้าจอ (รองรับมือถือและคอมพิวเตอร์)
+- `app.js` — ระบบสลับภาษาไทย/อังกฤษ ตัวกรองผลงาน และปุ่มคัดลอกอีเมล
+- `assets/` — โฟลเดอร์เก็บรูปโปรไฟล์และภาพตัวอย่างผลงาน
+- `.nojekyll` — ไฟล์ช่วยให้ GitHub Pages เผยแพร่เว็บได้เร็วและไม่ติดระบบสร้างเว็บอัตโนมัติ
+
+---
+
+## วิธีแก้ไขข้อมูลให้เป็นของคุณ (ใช้เวลาไม่เกิน 5 นาที)
+
+1. เปิดไฟล์ `data.js` ด้วยโปรแกรมแก้ไขข้อความ (เช่น Notepad หรือ VS Code)
+2. แก้ข้อมูลในส่วน `profile`:
+   - `email`: เปลี่ยนเป็นอีเมลของคุณ
+   - `githubUrl`: เปลี่ยนเป็นลิงก์ GitHub ของคุณ เช่น `https://github.com/somchai`
+   - `linkedinUrl`: เปลี่ยนเป็นลิงก์ LinkedIn ของคุณ
+   - `avatar`: หากต้องการใช้รูปตัวเอง ให้นำไฟล์รูปไปวางในโฟลเดอร์ `assets/` (เช่น `assets/me.jpg`) แล้วเปลี่ยนชื่อไฟล์ตรงนี้
+   - `resumeUrl`: หากมีไฟล์เรซูเม่ PDF ให้นำไปวางใน `assets/resume.pdf` แล้วเปลี่ยนค่าเป็น `"assets/resume.pdf"`
+3. แก้ข้อความภาษาไทยในส่วน `th` และภาษาอังกฤษในส่วน `en` (ชื่อ, คำแนะนำตัว, ผลงาน, ทักษะ, ประวัติการทำงาน)
+4. กดบันทึกไฟล์ แล้วดับเบิลคลิก `index.html` เพื่อดูผลลัพธ์ทันที
+
+> **อยากเปลี่ยนสีหลักของเว็บ?** เปิดไฟล์ `styles.css` แล้วแก้ค่าสีในส่วน `:root` ด้านบนสุด (เช่น `--color-primary`) สีทั้งเว็บจะเปลี่ยนตามอัตโนมัติ
+
+---
+
+## วิธีนำเว็บไซต์ขึ้น GitHub Pages ฟรี (แบบไม่ต้องลงโปรแกรม Git)
+
+1. สมัครหรือเข้าสู่ระบบที่ [github.com](https://github.com)
+2. กดปุ่ม **+** มุมขวาบน เลือก **New repository**
+3. ตั้งชื่อ Repository เป็น **`ชื่อผู้ใช้ของคุณ.github.io`**
+   - ตัวอย่าง: ถ้าชื่อผู้ใช้ GitHub คือ `somchai` ให้ตั้งชื่อว่า `somchai.github.io`
+   - เลือกเป็น **Public** แล้วกด **Create repository**
+4. ในหน้า Repository ใหม่ ให้กดลิงก์ **uploading an existing file**
+5. ลากไฟล์ทั้งหมดในโฟลเดอร์นี้ (`index.html`, `styles.css`, `app.js`, `data.js`, `.nojekyll`, `README.md` และโฟลเดอร์ `assets`) ไปวาง
+6. เลื่อนลงด้านล่าง กดปุ่มสีเขียว **Commit changes**
+7. รอประมาณ 1–2 นาที แล้วเข้าเมนู **Settings → Pages** เพื่อตรวจสอบลิงก์เว็บไซต์ของคุณ:
+   - `https://ชื่อผู้ใช้ของคุณ.github.io`
+
+---
+
+## วิธีนำขึ้น GitHub ด้วยคำสั่ง Git (หากติดตั้ง Git ไว้ในเครื่องแล้ว)
+
+```bash
+git init
+git add .
+git commit -m "Initial developer portfolio"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/YOUR-USERNAME.github.io.git
+git push -u origin main
+```
+
+*(เปลี่ยน `YOUR-USERNAME` เป็นชื่อผู้ใช้ GitHub ของคุณ)*
