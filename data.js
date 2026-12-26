@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
   // ข้อมูลลิงก์และรูปโปรไฟล์ที่ใช้ร่วมกันทั้งสองภาษา
   profile: {
     avatar: "assets/avatar.svg", // เปลี่ยนเป็น "assets/my-photo.jpg" เมื่อใส่รูปจริงของคุณ
-    email: "thanaphat.dev@example.com",
+    email: "tawan.kongpob@gmail.com",
     githubUrl: "https://github.com/Burgerlord007",
     githubHandle: "github.com/Burgerlord007",
     linkedinUrl: "https://www.linkedin.com", // เปลี่ยนเป็นลิงก์ LinkedIn ของคุณ หรือใส่ "" เพื่อซ่อนปุ่ม
@@ -29,10 +29,10 @@ window.PORTFOLIO_DATA = {
   // เนื้อหาภาษาไทย (Thai Content)
   // ==========================================================================
   th: {
-    pageTitle: "ธนภัทร ใจดี — นักพัฒนาเว็บไซต์และแอปพลิเคชัน | Portfolio",
+    pageTitle: "ก้องภพ แถมศิริ — นักพัฒนาเว็บไซต์และแอปพลิเคชัน | Portfolio",
     pageDescription: "เว็บไซต์รวมผลงานของ ธนภัทร ใจดี นักพัฒนาเว็บไซต์ที่เน้นความเรียบง่าย ใช้งานคล่อง และโหลดเร็ว",
     skipToContent: "ข้ามไปยังเนื้อหาหลัก",
-    brandName: "ธนภัทร ใจดี",
+    brandName: "ก้องภพ แถมศิริ",
     brandRoleShort: "นักพัฒนาเว็บไซต์",
     menuButtonOpen: "เมนู",
     menuButtonClose: "ปิดเมนู",
@@ -48,8 +48,8 @@ window.PORTFOLIO_DATA = {
 
     hero: {
       statusBadge: "พร้อมรับงานประจำและงานฟรีแลนซ์",
-      greeting: "สวัสดีครับ ผมชื่อ",
-      name: "ธนภัทร ใจดี",
+      greeting: "สวัสดี!! ผม",
+      name: "ก้องภพ แถมศิริ",
       role: "นักพัฒนาเว็บไซต์และระบบออนไลน์ (Full-Stack Developer)",
       summary:
         "ผมสร้างเว็บไซต์และแอปพลิเคชันที่อ่านง่าย ใช้งานได้ทันทีบนทั้งมือถือและคอมพิวเตอร์ ช่วยให้ธุรกิจและทีมงานทำงานได้เร็วขึ้นและลดขั้นตอนที่ยุ่งยาก",
@@ -57,11 +57,11 @@ window.PORTFOLIO_DATA = {
       secondaryCta: "ติดต่อพูดคุย",
       githubCta: "ดูโปรไฟล์ GitHub",
       quickFacts: [
-        { label: "ประสบการณ์", value: "3+ ปี" },
-        { label: "ผลงานที่ใช้งานจริง", value: "12+ โครงการ" },
+        { label: "ประสบการณ์", value: "2 เดือน" },
+        { label: "ผลงานที่ใช้งานจริง", value: "1 โครงการ" },
         { label: "พื้นที่ทำงาน", value: "กรุงเทพฯ / Remote" }
       ],
-      avatarAlt: "รูปโปรไฟล์ของ ธนภัทร ใจดี"
+      avatarAlt: "รูปโปรไฟล์ของ ก้องภพ แถมศิริ"
     },
 
     projects: {
@@ -197,9 +197,9 @@ window.PORTFOLIO_DATA = {
   // ==========================================================================
   en: {
     pageTitle: "Thanaphat Jaidee — Full-Stack Web Developer | Portfolio",
-    pageDescription: "Developer portfolio of Thanaphat Jaidee — building clear, fast, and easy-to-use web applications.",
+    pageDescription: "Developer portfolio of Kongpob Theamsiri — building clear, fast, and easy-to-use web applications.",
     skipToContent: "Skip to main content",
-    brandName: "Thanaphat Jaidee",
+    brandName: "Kongpob Theamsiri",
     brandRoleShort: "Web Developer",
     menuButtonOpen: "Menu",
     menuButtonClose: "Close",
@@ -215,8 +215,8 @@ window.PORTFOLIO_DATA = {
 
     hero: {
       statusBadge: "Available for full-time & freelance roles",
-      greeting: "Hello, I'm",
-      name: "Thanaphat Jaidee",
+      greeting: "Hi!!, I'm",
+      name: "Kongpob Theamsiri",
       role: "Full-Stack Web Developer",
       summary:
         "I build clear, fast, and reliable web applications that work effortlessly on mobile and desktop—helping teams and businesses simplify everyday workflows.",
@@ -224,8 +224,8 @@ window.PORTFOLIO_DATA = {
       secondaryCta: "Contact Me",
       githubCta: "Visit GitHub",
       quickFacts: [
-        { label: "Experience", value: "3+ Years" },
-        { label: "Shipped Work", value: "12+ Projects" },
+        { label: "Experience", value: "2 Months" },
+        { label: "Shipped Work", value: "1 Project" },
         { label: "Location", value: "Bangkok / Remote" }
       ],
       avatarAlt: "Profile illustration of Thanaphat Jaidee"
@@ -355,7 +355,7 @@ window.PORTFOLIO_DATA = {
     footer: {
       note: "Built with clean HTML, CSS, and JavaScript — hosted free on GitHub Pages.",
       backToTop: "Back to top",
-      copyrightName: "Thanaphat Jaidee"
+      copyrightName: "Kongpob Theamsiri"
     }
   }
 };
