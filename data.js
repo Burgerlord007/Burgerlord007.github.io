@@ -30,7 +30,7 @@ window.PORTFOLIO_DATA = {
   // ==========================================================================
   th: {
     pageTitle: "ก้องภพ แถมศิริ — นักพัฒนาเว็บไซต์และแอปพลิเคชัน | Portfolio",
-    pageDescription: "เว็บไซต์รวมผลงานของ ธนภัทร ใจดี นักพัฒนาเว็บไซต์ที่เน้นความเรียบง่าย ใช้งานคล่อง และโหลดเร็ว",
+    pageDescription: "เว็บไซต์รวมผลงานของ ก้องภพ แถมศิริ นักพัฒนาเว็บไซต์ที่เน้นความเรียบง่าย ใช้งานคล่อง และโหลดเร็ว",
     skipToContent: "ข้ามไปยังเนื้อหาหลัก",
     brandName: "ก้องภพ แถมศิริ",
     brandRoleShort: "นักพัฒนาเว็บไซต์",
@@ -67,57 +67,29 @@ window.PORTFOLIO_DATA = {
     projects: {
       sectionTitle: "ผลงานเด่น",
       sectionSubtitle:
-        "ตัวอย่างระบบและเว็บไซต์ที่พัฒนาขึ้นเพื่อแก้ปัญหาจริง สามารถกดดูหน้าเว็บตัวอย่างหรือเปิดอ่านโค้ดบน GitHub ได้ทันที",
+        "เว็บแอปพลิเคชันที่พัฒนาขึ้นเพื่อแก้ปัญหาจริง สามารถกดทดลองใช้งานจริงหรือเปิดอ่านโค้ดบน GitHub ได้ทันที",
       filters: [
         { id: "all", label: "ทั้งหมด" },
-        { id: "fullstack", label: "ระบบครบวงจร" },
-        { id: "frontend", label: "หน้าเว็บไซต์" }
+        { id: "frontend", label: "เว็บแอปพลิเคชัน" },
+        { id: "fullstack", label: "ระบบครบวงจร" }
       ],
-      demoButton: "ดูตัวอย่างระบบ",
+      demoButton: "ลองใช้งานจริง",
       codeButton: "ดูโค้ดบน GitHub",
       roleLabel: "บทบาท:",
       items: [
         {
-          id: "clinic-queue",
-          category: "fullstack",
-          title: "ระบบจองคิวคลินิกออนไลน์",
-          summary:
-            "ช่วยให้คนไข้จองคิวล่วงหน้าผ่านมือถือและดูเลขคิวปัจจุบันได้ทันที ลดเวลารอที่หน้าเคาน์เตอร์ลงกว่า 40%",
-          role: "ออกแบบหน้าจอและพัฒนาระบบทั้งหมด",
-          year: "2026",
-          tags: ["HTML/CSS", "JavaScript", "Node.js", "PostgreSQL"],
-          image: "assets/project-clinic.svg",
-          imageAlt: "ภาพหน้าจอตัวอย่างระบบจองคิวคลินิกออนไลน์",
-          demoUrl: "https://burgerlord007.github.io/#projects", // เปลี่ยนเป็นลิงก์เว็บตัวอย่างจริงเมื่อพร้อม
-          codeUrl: "https://github.com/Burgerlord007" // เปลี่ยนเป็นลิงก์ Repo ของโปรเจกต์นี้
-        },
-        {
-          id: "shop-stock",
-          category: "fullstack",
-          title: "ระบบจัดการร้านค้าและสต็อกสินค้า",
-          summary:
-            "หน้าสรุปยอดขายรายวันและแจ้งเตือนเมื่อสินค้าใกล้หมด เหมาะสำหรับร้านค้าขนาดเล็กที่ต้องการดูยอดขายแบบเข้าใจง่ายในหน้าเดียว",
-          role: "พัฒนาหน้าแดชบอร์ดและระบบหลังบ้าน",
-          year: "2025",
-          tags: ["React", "TypeScript", "Express", "SQLite"],
-          image: "assets/project-shop.svg",
-          imageAlt: "ภาพหน้าจอตัวอย่างระบบจัดการร้านค้าและสต็อกสินค้า",
-          demoUrl: "https://burgerlord007.github.io/#projects",
-          codeUrl: "https://github.com/Burgerlord007"
-        },
-        {
-          id: "daily-expense",
+          id: "calfit-th",
           category: "frontend",
-          title: "เว็บแอปบันทึกรายรับ-รายจ่ายประจำวัน",
+          title: "CalFit TH — เว็บแอปคำนวณแคลอรี่ TDEE และน้ำดื่มด้วย AI",
           summary:
-            "จดบันทึกค่าใช้จ่ายได้ใน 3 วินาที พร้อมกราฟสรุปหมวดหมู่รายเดือน ใช้งานได้แม้ไม่มีอินเทอร์เน็ตและรองรับตัวอักษรขนาดใหญ่",
-          role: "ออกแบบประสบการณ์ผู้ใช้และพัฒนาหน้าเว็บ",
-          year: "2025",
-          tags: ["JavaScript", "PWA", "LocalStorage", "Responsive UI"],
-          image: "assets/project-finance.svg",
-          imageAlt: "ภาพหน้าจอตัวอย่างเว็บแอปบันทึกรายรับ-รายจ่าย",
-          demoUrl: "https://burgerlord007.github.io/#projects",
-          codeUrl: "https://github.com/Burgerlord007"
+            "เว็บดูแลสุขภาพที่ออกแบบให้อ่านง่ายในพริบตา คำนวณ BMR/TDEE/BMI และสัดส่วนสารอาหารด้วยสมการ Mifflin-St Jeor แสดงผลด้วยแผนภาพวงกลม 3 วง พร้อมน้องอาโวคาโดเปลี่ยนอารมณ์ 4 แบบ ระบบถ่ายรูปอาหารให้ Gemini Vision AI ประเมินแคลอรี่ ปุ่มไฟสะสมวันแบบลากได้ และสร้างรูปการ์ดสรุปแชร์ลง LINE/IG Story ได้ทันที",
+          role: "ออกแบบ UX/UI และพัฒนาเว็บแอปพลิเคชันทั้งหมด",
+          year: "2026",
+          tags: ["HTML5 / CSS3", "JavaScript", "Gemini Vision AI", "SVG Charts", "Canvas API", "LocalStorage"],
+          image: "assets/project-calfit.svg",
+          imageAlt: "ภาพหน้าจอตัวอย่างเว็บแอป CalFit TH แสดงวงกลมแคลอรี่ สารอาหาร และน้ำดื่ม",
+          demoUrl: "https://burgerlord007.github.io/calfit/",
+          codeUrl: "https://github.com/Burgerlord007/Burgerlord007.github.io/tree/main/calfit"
         }
       ]
     },
@@ -188,7 +160,7 @@ window.PORTFOLIO_DATA = {
     footer: {
       note: "สร้างด้วย HTML, CSS และ JavaScript — โฮสต์ฟรีบน GitHub Pages",
       backToTop: "กลับขึ้นด้านบน",
-      copyrightName: "ธนภัทร ใจดี"
+      copyrightName: "ก้องภพ แถมศิริ"
     }
   },
 
@@ -196,7 +168,7 @@ window.PORTFOLIO_DATA = {
   // เนื้อหาภาษาอังกฤษ (English Content)
   // ==========================================================================
   en: {
-    pageTitle: "Thanaphat Jaidee — Full-Stack Web Developer | Portfolio",
+    pageTitle: "Kongpob Theamsiri — Full-Stack Web Developer | Portfolio",
     pageDescription: "Developer portfolio of Kongpob Theamsiri — building clear, fast, and easy-to-use web applications.",
     skipToContent: "Skip to main content",
     brandName: "Kongpob Theamsiri",
@@ -228,63 +200,35 @@ window.PORTFOLIO_DATA = {
         { label: "Shipped Work", value: "1 Project" },
         { label: "Location", value: "Bangkok / Remote" }
       ],
-      avatarAlt: "Profile illustration of Thanaphat Jaidee"
+      avatarAlt: "Profile illustration of Kongpob Theamsiri"
     },
 
     projects: {
       sectionTitle: "Featured Projects",
       sectionSubtitle:
-        "Selected real-world applications built to solve everyday problems. Explore the live demo or inspect the source code directly on GitHub.",
+        "Real-world web applications built to solve everyday problems. Try the live app or inspect the source code directly on GitHub.",
       filters: [
         { id: "all", label: "All Projects" },
-        { id: "fullstack", label: "Full-Stack" },
-        { id: "frontend", label: "Frontend" }
+        { id: "frontend", label: "Web App" },
+        { id: "fullstack", label: "Full-Stack" }
       ],
-      demoButton: "Live Demo",
+      demoButton: "Try Live App",
       codeButton: "View Code on GitHub",
       roleLabel: "Role:",
       items: [
         {
-          id: "clinic-queue",
-          category: "fullstack",
-          title: "Online Clinic Queue System",
-          summary:
-            "Lets patients book appointments from their phone and track live queue numbers in real time, cutting waiting room time by over 40%.",
-          role: "UI Design & Full-Stack Development",
-          year: "2026",
-          tags: ["HTML/CSS", "JavaScript", "Node.js", "PostgreSQL"],
-          image: "assets/project-clinic.svg",
-          imageAlt: "Preview of Online Clinic Queue System interface",
-          demoUrl: "https://burgerlord007.github.io/#projects", // เปลี่ยนเป็นลิงก์เว็บตัวอย่างจริงเมื่อพร้อม
-          codeUrl: "https://github.com/Burgerlord007" // เปลี่ยนเป็นลิงก์ Repo ของโปรเจกต์นี้
-        },
-        {
-          id: "shop-stock",
-          category: "fullstack",
-          title: "ShopStock Inventory & Sales Dashboard",
-          summary:
-            "Daily sales overview with automatic low-stock alerts, built for small business owners who want clear numbers on a single screen.",
-          role: "Dashboard Frontend & Backend API",
-          year: "2025",
-          tags: ["React", "TypeScript", "Express", "SQLite"],
-          image: "assets/project-shop.svg",
-          imageAlt: "Preview of ShopStock Inventory & Sales Dashboard",
-          demoUrl: "https://burgerlord007.github.io/#projects",
-          codeUrl: "https://github.com/Burgerlord007"
-        },
-        {
-          id: "daily-expense",
+          id: "calfit-th",
           category: "frontend",
-          title: "Daily Expense Tracker Web App",
+          title: "CalFit TH — AI Calorie, TDEE & Hydration Tracker",
           summary:
-            "Record daily income and expenses in 3 seconds with monthly category breakdowns. Works offline with large, accessible typography.",
-          role: "UX Design & Frontend Development",
-          year: "2025",
-          tags: ["JavaScript", "PWA", "LocalStorage", "Responsive UI"],
-          image: "assets/project-finance.svg",
-          imageAlt: "Preview of Daily Expense Tracker web app",
-          demoUrl: "https://burgerlord007.github.io/#projects",
-          codeUrl: "https://github.com/Burgerlord007"
+            "A friendly Thai health web app that calculates daily BMR, TDEE, BMI, and macro targets using Mifflin-St Jeor, visualizes progress with 3 interactive SVG donut rings and a 4-mood avocado mascot, analyzes meal photos with Gemini Vision AI, tracks streaks with a draggable flame widget, and exports 1080×1350 daily summary cards for LINE/IG Stories.",
+          role: "UX/UI Design & Full Web Application Development",
+          year: "2026",
+          tags: ["HTML5 / CSS3", "JavaScript", "Gemini Vision AI", "SVG Charts", "Canvas API", "LocalStorage"],
+          image: "assets/project-calfit.svg",
+          imageAlt: "Preview of CalFit TH web app showing calorie, macro, and hydration rings",
+          demoUrl: "https://burgerlord007.github.io/calfit/",
+          codeUrl: "https://github.com/Burgerlord007/Burgerlord007.github.io/tree/main/calfit"
         }
       ]
     },

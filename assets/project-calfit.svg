@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="calfitTitle">
+  <title id="calfitTitle">ภาพตัวอย่างเว็บแอป CalFit TH — คำนวณแคลอรี่ TDEE สารอาหาร และน้ำดื่ม</title>
+  <defs>
+    <linearGradient id="cfBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="55%" stop-color="#F0FDF4"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="avoSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#cfBg)"/>
+
+  <!-- App Window Frame -->
+  <rect x="24" y="20" width="592" height="320" rx="20" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="2.5"/>
+
+  <!-- Hero Banner Strip inside CalFit -->
+  <rect x="40" y="36" width="560" height="72" rx="14" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <!-- Cute Avocado Mascot Badge -->
+  <g transform="translate(54, 46) scale(0.32)">
+    <rect width="160" height="160" rx="38" fill="#DCFCE7"/>
+    <path d="M77 32 C72 17, 54 14, 52 24 C50 32, 67 35, 77 32 Z" fill="#16A34A"/>
+    <path d="M79 32 C84 15, 102 12, 105 22 C107 30, 90 35, 79 32 Z" fill="#22C55E"/>
+    <path d="M78 32 C54 32, 42 57, 36 82 C30 107, 45 130, 78 130 C111 130, 126 107, 120 82 C114 57, 102 32, 78 32 Z" fill="url(#avoSkin)"/>
+    <path d="M78 40 C59 40, 49 61, 44 83 C39 104, 52 122, 78 122 C104 122, 117 104, 112 83 C107 61, 97 40, 78 40 Z" fill="#ECFCCB"/>
+    <circle cx="78" cy="100" r="19" fill="#B45309"/>
+    <circle cx="63" cy="67" r="6" fill="#1C2921"/>
+    <circle cx="93" cy="67" r="6" fill="#1C2921"/>
+    <path d="M72 72 Q78 79 84 72" fill="none" stroke="#1C2921" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="118" y="66" font-family="sans-serif" font-size="18" font-weight="700" fill="#14532D">CalFit TH</text>
+  <text x="118" y="89" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#3F5246">AI Calorie, TDEE, Macros &amp; Hydration Tracker</text>
+  <!-- Streak + AI Pills -->
+  <rect x="392" y="54" width="96" height="32" rx="16" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1.5"/>
+  <text x="440" y="75" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#9A3412">Streak 7d</text>
+  <rect x="498" y="54" width="88" height="32" rx="16" fill="#166534"/>
+  <text x="542" y="75" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">AI Scan</text>
+
+  <!-- 3 Donut Chart Cards -->
+  <!-- Card 1: Calories -->
+  <rect x="40" y="124" width="176" height="198" rx="14" fill="#F4FCF6" stroke="#CDE0D3" stroke-width="1.5"/>
+  <rect x="40" y="124" width="176" height="5" rx="2.5" fill="#16A34A"/>
+  <text x="56" y="150" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#142119">Calories</text>
+  <circle cx="128" cy="214" r="42" fill="none" stroke="#DCFCE7" stroke-width="12"/>
+  <circle cx="128" cy="214" r="42" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="185 264" stroke-linecap="round" transform="rotate(-90 128 214)"/>
+  <text x="128" y="211" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#142119">1,450</text>
+  <text x="128" y="229" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#3F5246">kcal left</text>
+  <rect x="56" y="278" width="144" height="28" rx="8" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="1"/>
+  <text x="128" y="296" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#14532D">TDEE 2,190 kcal</text>
+
+  <!-- Card 2: Macros -->
+  <rect x="232" y="124" width="176" height="198" rx="14" fill="#FFFBF5" stroke="#CDE0D3" stroke-width="1.5"/>
+  <rect x="232" y="124" width="176" height="5" rx="2.5" fill="#F59E0B"/>
+  <text x="248" y="150" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#142119">Macros</text>
+  <circle cx="320" cy="214" r="42" fill="none" stroke="#F1F5F9" stroke-width="12"/>
+  <!-- Protein / Carbs / Fat segments -->
+  <circle cx="320" cy="214" r="42" fill="none" stroke="#F43F5E" stroke-width="12" stroke-dasharray="80 264" transform="rotate(-90 320 214)"/>
+  <circle cx="320" cy="214" r="42" fill="none" stroke="#F59E0B" stroke-width="12" stroke-dasharray="102 264" stroke-dashoffset="-84" transform="rotate(-90 320 214)"/>
+  <circle cx="320" cy="214" r="42" fill="none" stroke="#8B5CF6" stroke-width="12" stroke-dasharray="70 264" stroke-dashoffset="-190" transform="rotate(-90 320 214)"/>
+  <text x="320" y="218" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#142119">72%</text>
+  <!-- Legend Pills -->
+  <circle cx="256" cy="292" r="5" fill="#F43F5E"/>
+  <text x="266" y="296" font-family="sans-serif" font-size="11" font-weight="700" fill="#142119">P</text>
+  <circle cx="302" cy="292" r="5" fill="#F59E0B"/>
+  <text x="312" y="296" font-family="sans-serif" font-size="11" font-weight="700" fill="#142119">C</text>
+  <circle cx="348" cy="292" r="5" fill="#8B5CF6"/>
+  <text x="358" y="296" font-family="sans-serif" font-size="11" font-weight="700" fill="#142119">F</text>
+
+  <!-- Card 3: Water -->
+  <rect x="424" y="124" width="176" height="198" rx="14" fill="#EEF8FF" stroke="#BAE6FD" stroke-width="1.5"/>
+  <rect x="424" y="124" width="176" height="5" rx="2.5" fill="#0284C7"/>
+  <text x="440" y="150" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#0C4A6E">Hydration</text>
+  <circle cx="512" cy="214" r="42" fill="none" stroke="#DFF0FE" stroke-width="12"/>
+  <circle cx="512" cy="214" r="42" fill="none" stroke="#0284C7" stroke-width="12" stroke-dasharray="212 264" stroke-linecap="round" transform="rotate(-90 512 214)"/>
+  <text x="512" y="213" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#0369A1">7/9</text>
+  <text x="512" y="230" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#0C4A6E">glasses</text>
+  <rect x="448" y="278" width="128" height="28" rx="8" fill="#0284C7"/>
+  <text x="512" y="296" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">+1 Glass (250ml)</text>
+</svg>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalFit TH — คำนวณ TDEE, สารอาหาร, น้ำดื่ม และแคลอรี่อาหาร</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mascot.svg" />
+  <link rel="apple-touch-icon" href="assets/mascot.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variants/theme-base.css?v=7" />
+  <style>
+    :root {
+      --bg: #f2f9f4;
+      --surface: #ffffff;
+      --surface-alt: #f5fbf7;
+      --border: #cde0d3;
+      --border-strong: #9bbfa7;
+      --text: #142119;
+      --muted: #3f5246;
+      --primary: #166534;
+      --primary-soft: #bbf7d0;
+      --ok: #14532d;
+      --ok-soft: #dcfce7;
+      --ok-border: #86efac;
+      --water: #0369a1;
+      --water-soft: #e0f2fe;
+      --ring-track: #e1ede5;
+      --fab-bg: #dcfce7;
+      --font-body: "Noto Sans Thai", system-ui, sans-serif;
+      --base-size: 17px;
+      --btn-h: 48px;
+      --radius: 22px;
+    }
+    .page-stack { display: flex; flex-direction: column; gap: 22px; padding-top: 22px; }
+    .charts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .main-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 20px; }
+    @media (max-width: 960px) { .charts-grid, .main-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="container page-stack">
+    <section class="hero-visual-banner">
+      <img id="heroMascotImg" src="assets/mascot.svg" alt="น้องอาโวคาโด" class="hero-mascot-lg" />
+      <div class="speech-bubble">
+        <div class="hero-top-row">
+          <div class="speech-title" id="heroGreetingTitle">เป้าหมายวันนี้ ✨</div>
+          <span class="streak-badge" id="streakBadge" title="แตะเพื่อดูไฟสะสมวัน">🔥 ต่อเนื่อง 1 วัน</span>
+          <button id="editProfileTopBtn" class="btn btn-outline btn-sm" type="button" style="min-height:32px;padding:3px 12px;font-size:0.8rem;">👤 โปรไฟล์ • แก้ไข</button>
+          <button id="shareSummaryBtn" class="btn btn-share-pill" type="button" title="บันทึกรูปสรุปวันนี้เพื่อแชร์">📤 แชร์สรุป</button>
+        </div>
+        <p id="mascotSummaryText">กำลังคำนวณ...</p>
+      </div>
+      <div class="hero-kpi-grid">
+        <div class="hero-kpi-tile"><span class="hero-kpi-icon">⚖️</span><div><small>น้ำหนัก</small><strong id="kpiWeight">-</strong></div></div>
+        <div class="hero-kpi-tile"><span class="hero-kpi-icon bmi-ic">🎯</span><div><small>BMI</small><strong id="kpiBmi">-</strong></div></div>
+        <div class="hero-kpi-tile"><span class="hero-kpi-icon fire-ic">🔥</span><div><small>TDEE</small><strong id="kpiTdee">-</strong></div></div>
+      </div>
+    </section>
+
+    <section class="charts-grid" aria-label="แผนภาพวงกลมสรุปผลประจำวัน">
+      <article class="card chart-card card-cal-tint">
+        <div class="card-accent-top accent-cal"></div>
+        <img src="assets/bg-calories.svg" alt="" class="card-watermark" aria-hidden="true" />
+        <div class="chart-card-head">
+          <h2><span class="card-icon-pill pill-cal">🔥</span>แคลอรี่</h2>
+          <span class="badge badge-ok" id="remainingBadge">เหลือ 0 kcal</span>
+        </div>
+        <div class="ring-container">
+          <svg class="ring-svg" viewBox="0 0 180 180" aria-hidden="true"><circle class="ring-bg ring-bg-cal" cx="90" cy="90" r="72"></circle><circle id="calorieRingFill" class="ring-fill ring-calorie" cx="90" cy="90" r="72"></circle></svg>
+          <div class="ring-center"><span class="ring-eyebrow" id="calorieCenterLabel">เหลืออีก</span><strong class="ring-big" id="remainingCaloriesVal">0</strong><span class="ring-sub">kcal</span></div>
+        </div>
+        <div class="chart-stats-row">
+          <div><small>🍽️ กินแล้ว</small><strong id="consumedCaloriesVal">0 kcal</strong></div>
+          <div class="divider-v"></div>
+          <div><small>🎯 เป้าหมาย</small><strong id="targetCaloriesVal">0 kcal</strong></div>
+        </div>
+        <div class="meal-split" aria-label="แตะเพื่อเพิ่มอาหารแต่ละมื้อ">
+          <div class="meal-box" id="mealBoxMorning" title="แตะเพื่อเพิ่มมื้อเช้า"><small>🌅 เช้า</small><strong id="mealMorningVal">-</strong></div>
+          <div class="meal-box" id="mealBoxLunch" title="แตะเพื่อเพิ่มมื้อเที่ยง"><small>☀️ เที่ยง</small><strong id="mealLunchVal">-</strong></div>
+          <div class="meal-box" id="mealBoxDinner" title="แตะเพื่อเพิ่มมื้อเย็น"><small>🌙 เย็น</small><strong id="mealDinnerVal">-</strong></div>
+        </div>
+        <div id="calorieSmartPill" class="smart-hint-pill"></div>
+      </article>
+
+      <article class="card chart-card card-macro-tint">
+        <div class="card-accent-top accent-macro"></div>
+        <img src="assets/bg-macros.svg" alt="" class="card-watermark wm-macro" aria-hidden="true" />
+        <div class="chart-card-head">
+          <h2><span class="card-icon-pill pill-macro">🥗</span>สารอาหาร</h2>
+          <span class="badge" id="macroPresetBadge">สมดุล</span>
+        </div>
+        <div class="ring-container">
+          <svg class="ring-svg" viewBox="0 0 180 180" aria-hidden="true"><circle class="ring-bg" cx="90" cy="90" r="68"></circle><circle id="macroArcProtein" class="ring-fill ring-protein ring-macro-arc" cx="90" cy="90" r="68"></circle><circle id="macroArcCarbs" class="ring-fill ring-carbs ring-macro-arc" cx="90" cy="90" r="68"></circle><circle id="macroArcFat" class="ring-fill ring-fat ring-macro-arc" cx="90" cy="90" r="68"></circle></svg>
+          <div id="macroCenterBtn" class="ring-center macro-center-interactive" title="แตะเพื่อดูรวมทั้งหมด"><span id="macroCenterEyebrow" class="ring-eyebrow">เป้า/วัน</span><strong class="ring-big" id="macroCenterKcal">0</strong><span id="macroCenterSub" class="ring-sub">kcal</span></div>
+        </div>
+        <div class="macro-legend">
+          <div class="legend-item" data-macro="protein">
+            <div class="legend-top"><span class="dot dot-protein"></span><span>โปรตีน</span><strong id="proteinTargetText">0g</strong></div>
+            <div class="macro-food-icons"><span class="food-bubble" title="ไก่">🍗</span><span class="food-bubble" title="ไข่">🥚</span><span class="food-bubble" title="ปลา">🐟</span><small id="proteinConsumedText" style="margin-left:auto;"></small></div>
+            <div class="mini-track"><div id="proteinProgress" class="mini-fill protein"></div></div>
+          </div>
+          <div class="legend-item" data-macro="carbs">
+            <div class="legend-top"><span class="dot dot-carbs"></span><span>คาร์บ</span><strong id="carbsTargetText">0g</strong></div>
+            <div class="macro-food-icons"><span class="food-bubble" title="ข้าว">🍚</span><span class="food-bubble" title="ก๋วยเตี๋ยว">🍜</span><span class="food-bubble" title="ขนมปัง">🍞</span><small id="carbsConsumedText" style="margin-left:auto;"></small></div>
+            <div class="mini-track"><div id="carbsProgress" class="mini-fill carbs"></div></div>
+          </div>
+          <div class="legend-item" data-macro="fat">
+            <div class="legend-top"><span class="dot dot-fat"></span><span>ไขมันดี</span><strong id="fatTargetText">0g</strong></div>
+            <div class="macro-food-icons"><span class="food-bubble" title="อะโวคาโด">🥑</span><span class="food-bubble" title="ถั่ว">🥜</span><span class="food-bubble" title="น้ำมันมะกอก">🫒</span><small id="fatConsumedText" style="margin-left:auto;"></small></div>
+            <div class="mini-track"><div id="fatProgress" class="mini-fill fat"></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card chart-card card-water-tint">
+        <div class="card-accent-top accent-water"></div>
+        <img src="assets/bg-water.svg" alt="" class="card-watermark wm-water" aria-hidden="true" />
+        <div class="chart-card-head">
+          <h2><span class="card-icon-pill pill-water">💧</span>น้ำดื่ม</h2>
+          <span class="badge badge-water" id="waterPercentText">0%</span>
+        </div>
+        <div class="ring-container">
+          <svg class="ring-svg" viewBox="0 0 180 180" aria-hidden="true"><circle class="ring-bg ring-bg-water" cx="90" cy="90" r="72"></circle><circle id="waterRingFill" class="ring-fill ring-water" cx="90" cy="90" r="72"></circle></svg>
+          <div class="ring-center"><span class="ring-eyebrow">ดื่มแล้ว</span><strong class="ring-big" style="color:var(--water)" id="waterGlassesCenter">0/0</strong><span class="ring-sub">แก้ว</span></div>
+        </div>
+        <p class="water-target-line" id="waterTargetText"></p>
+        <div id="waterGlassesRow" class="water-glasses-row" aria-label="กดเลือกจำนวนแก้วน้ำ"></div>
+        <div class="water-controls">
+          <button id="waterMinusBtn" class="btn btn-outline btn-sm" type="button">-1</button>
+          <button id="waterPlusBtn" class="btn btn-water btn-sm" type="button">+1 แก้ว</button>
+          <button id="waterBottleBtn" class="btn btn-outline btn-sm" type="button">+500 มล.</button>
+        </div>
+      </article>
+    </section>
+
+    <div class="main-grid">
+      <!-- Locked Profile Summary Card (populated after first-time onboarding) -->
+      <section class="card" aria-label="โปรไฟล์ของคุณ">
+        <div class="card-header">
+          <h2>👤 โปรไฟล์ของคุณ</h2>
+          <button id="editProfileBtn" class="btn btn-outline btn-sm" type="button">✏️ แก้ไข</button>
+        </div>
+
+        <div class="profile-user-row">
+          <div class="profile-user-avatar" id="lockedProfileAvatar">👨</div>
+          <div>
+            <strong id="lockedProfileName" style="font-size:1.12rem;display:block;">โปรไฟล์ของคุณ</strong>
+            <small id="lockedProfileMeta" style="color:var(--muted);font-weight:600;">ชาย • อายุ 25 ปี</small>
+          </div>
+        </div>
+
+        <div class="profile-locked-grid">
+          <div class="profile-stat"><span class="profile-stat-icon">⚖️</span><div><small>น้ำหนัก</small><strong id="lockedWeight">65 กก.</strong></div></div>
+          <div class="profile-stat"><span class="profile-stat-icon">📏</span><div><small>ส่วนสูง</small><strong id="lockedHeight">170 ซม.</strong></div></div>
+          <div class="profile-stat"><span class="profile-stat-icon">🎯</span><div><small>เป้าหมาย</small><strong id="lockedGoal">คงน้ำหนัก</strong></div></div>
+          <div class="profile-stat"><span class="profile-stat-icon">🏃</span><div><small>กิจกรรม</small><strong id="lockedActivity">เบา</strong></div></div>
+          <div class="profile-stat"><span class="profile-stat-icon">🥗</span><div><small>สูตรอาหาร</small><strong id="lockedPreset">สมดุล</strong></div></div>
+          <div class="profile-stat"><span class="profile-stat-icon">🔥</span><div><small>TDEE</small><strong id="lockedTdee">2,190 kcal</strong></div></div>
+        </div>
+
+        <div class="bmi-visual">
+          <div class="bmi-visual-head"><strong>เกณฑ์น้ำหนัก (BMI <span id="bmiVal">0</span>)</strong><span class="badge" id="bmiStatus">-</span></div>
+          <div class="bmi-bar"><span class="seg-low"></span><span class="seg-ok"></span><span class="seg-over"></span><span class="seg-obese"></span><div id="bmiPin" class="bmi-pin"></div></div>
+          <div class="bmi-labels"><span>ผอม</span><span>สมส่วน</span><span>ท้วม</span><span>อ้วน</span></div>
+          <p class="ideal-weight-note" id="idealWeightNote"></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>📋 มื้ออาหารวันนี้</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="badge" id="foodCountText">0 รายการ</span>
+            <button id="resetAllBtn" class="btn btn-outline btn-sm" type="button" title="ล้างข้อมูลวันนี้">🗑️ ล้าง</button>
+            <button id="openFoodModalInlineBtn" class="btn btn-primary btn-sm" type="button">+ เพิ่ม</button>
+          </div>
+        </div>
+        <div id="weekStrip" class="week-strip" aria-label="สรุป 7 วันล่าสุด"></div>
+        <div class="meal-tabs" role="tablist" aria-label="กรองตามมื้อ">
+          <button type="button" class="meal-tab active" data-filter="all">ทั้งหมด</button>
+          <button type="button" class="meal-tab" data-filter="breakfast">🌅 เช้า</button>
+          <button type="button" class="meal-tab" data-filter="lunch">☀️ เที่ยง</button>
+          <button type="button" class="meal-tab" data-filter="dinner">🌙 เย็น</button>
+          <button type="button" class="meal-tab" data-filter="snack">🍪 ว่าง</button>
+        </div>
+        <ul id="foodLogList" class="log-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <div id="floatingStreakWidget" class="streak-float" role="button" tabindex="0" aria-label="ไฟสะสมวัน">
+    <div class="streak-float-circle">
+      <svg class="flame-svg" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="flameOuter" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#ea580c" />
+            <stop offset="55%" stop-color="#f97316" />
+            <stop offset="100%" stop-color="#facc15" />
+          </linearGradient>
+        </defs>
+        <path d="M35 6 C35 6 52 21 52 38 C52 49.5 43.2 58 32 58 C20.8 58 12 49.5 12 38 C12 29.5 16.5 22.8 20.5 18.5 C19.8 24.5 23.5 28 26.5 28 C25 19.5 30 11 35 6 Z" fill="url(#flameOuter)" />
+        <path d="M33 24 C33 24 43 33.5 43 42.5 C43 48.5 38.2 53 32 53 C25.8 53 21 48.5 21 42.5 C21 37 26.5 31 33 24 Z" fill="#fef08a" />
+      </svg>
+      <span id="floatStreakCount" class="streak-count-badge">0</span>
+    </div>
+    <span id="floatStreakLabel" class="streak-float-label">ยังไม่ส่งรูป</span>
+  </div>
+
+  <!-- Streak Detail Modal -->
+  <div id="streakModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="streakModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="streakModalTitle">🔥 ไฟสะสมวันถ่ายรูปอาหาร</h2>
+        <button id="closeStreakModalBtn" class="modal-close-btn" type="button" aria-label="ปิด">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="streak-stats">
+          <div class="streak-stat-box fire"><small>🔥 ต่อเนื่อง</small><strong id="modalStreakCurrent">0 วัน</strong></div>
+          <div class="streak-stat-box"><small>📅 สะสมทั้งหมด</small><strong id="modalStreakTotal">0 วัน</strong></div>
+          <div class="streak-stat-box"><small>🏆 สูงสุด</small><strong id="modalStreakBest">0 วัน</strong></div>
+        </div>
+        <p id="modalFlameStatus" style="font-weight:700;text-align:center;"></p>
+        <div id="modalStreakDaysRow" class="streak-days-row"></div>
+        <div id="modalMilestonesRow" class="milestones-row"></div>
+        <button id="modalOpenCamBtn" class="btn btn-primary" type="button" style="width:100%;">📸 ถ่ายรูปอาหารเพื่อจุดไฟวันนี้</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="fab-wrap">
+    <button id="foodFabBtn" class="fab-btn" type="button" aria-label="ถ่ายรูปอาหารและบันทึก">
+      <img src="assets/mascot-camera.svg" alt="น้องอาโวคาโดถือกล้อง" class="fab-mascot-img" />
+    </button>
+    <span class="fab-pill">ถ่ายรูปอาหาร</span>
+  </div>
+
+  <div id="foodModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header"><h2>บันทึกอาหาร & ถ่ายรูปคำนวณ</h2><button id="closeFoodModalBtn" class="modal-close-btn" type="button" aria-label="ปิด">✕</button></div>
+      <div class="modal-body">
+        <div>
+          <h3>เลือกมื้อ</h3>
+          <div class="modal-meal-picker">
+            <button type="button" class="modal-meal-btn active" data-meal="breakfast">🌅 เช้า</button>
+            <button type="button" class="modal-meal-btn" data-meal="lunch">☀️ เที่ยง</button>
+            <button type="button" class="modal-meal-btn" data-meal="dinner">🌙 เย็น</button>
+            <button type="button" class="modal-meal-btn" data-meal="snack">🍪 ว่าง</button>
+          </div>
+        </div>
+        <div>
+          <h3>📸 ถ่ายรูป หรือเลือกจากอัลบั้ม</h3>
+          <input type="file" id="foodCameraInput" class="sr-file-input" accept="image/*" capture="environment" />
+          <input type="file" id="foodGalleryInput" class="sr-file-input" accept="image/*" />
+          <label for="foodGalleryInput" class="upload-area" id="uploadArea">
+            <div id="uploadPlaceholder">
+              <span class="upload-icon">📷</span>
+              <strong>แตะที่นี่ หรือเลือกปุ่มด้านล่างเพื่อใส่รูปอาหาร</strong><br />
+              <small>รองรับ JPG, PNG, WebP, HEIC</small>
+            </div>
+            <img id="foodPreviewImg" class="food-preview hidden" alt="รูปอาหาร" />
+          </label>
+          <div class="upload-btn-row">
+            <label for="foodCameraInput" class="btn btn-outline">📸 ถ่ายรูปเลย</label>
+            <label for="foodGalleryInput" class="btn btn-outline">🖼️ เลือกจากอัลบั้ม</label>
+          </div><details class="api-config"><summary>⚙️ ตั้งค่า Gemini API Key (หรือใช้โหมดจำลอง)</summary><div class="api-config-body"><div class="api-row"><input id="geminiApiKey" type="password" placeholder="AIza..." /><button id="saveApiKeyBtn" class="btn btn-outline btn-sm" type="button">บันทึก</button></div></div></details><div class="analyzer-actions"><button id="analyzePhotoBtn" class="btn btn-primary" type="button">วิเคราะห์รูปอาหาร</button><button id="clearPhotoBtn" class="btn btn-outline btn-sm hidden" type="button">ลบรูป</button></div><div id="analysisResultBox" class="analysis-result hidden"></div></div>
+        <div>
+          <h3>🍽️ กดเพิ่มเมนูยอดนิยม หรือกรอกเอง</h3>
+          <div class="portion-bar">
+            <span class="portion-label">ขนาดจาน:</span>
+            <button type="button" class="portion-btn" data-quick-portion="0.5">ครึ่งจาน 0.5x</button>
+            <button type="button" class="portion-btn active" data-quick-portion="1">ปกติ 1x</button>
+            <button type="button" class="portion-btn" data-quick-portion="1.5">พิเศษ 1.5x</button>
+          </div>
+          <div class="quick-chips" id="quickChips"></div><form id="addFoodForm" class="add-food-form"><input id="foodName" type="text" placeholder="ชื่อเมนูอาหาร เช่น ข้าวผัดกะเพรา" required /><div class="food-macros-inputs"><input id="foodCalories" type="number" min="0" placeholder="แคลอรี่" required /><input id="foodProtein" type="number" min="0" step="0.1" placeholder="โปรตีน (g)" /><input id="foodCarbs" type="number" min="0" step="0.1" placeholder="คาร์บ (g)" /><input id="foodFat" type="number" min="0" step="0.1" placeholder="ไขมัน (g)" /></div><button class="btn btn-dark" type="submit">+ เพิ่มลงบันทึกวันนี้</button></form></div>
+      </div>
+    </div>
+  </div>
+  <!-- First-Time Onboarding & Profile Setup Overlay -->
+  <div id="onboardingOverlay" class="onboarding-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="onboarding-card">
+      <div class="onboarding-head">
+        <img src="assets/mascot.svg" alt="น้องอาโวคาโด" />
+        <div>
+          <h2 id="onboardingTitle">ยินดีต้อนรับสู่ CalFit TH ✨</h2>
+          <p id="onboardingSub">กรอกข้อมูลครั้งเดียว ระบบจะคำนวณและสร้างโปรไฟล์ให้คุณเลย</p>
+        </div>
+      </div>
+      <form id="profileForm" class="onboarding-body" novalidate>
+        <div class="form-group">
+          <label for="userName">😊 ชื่อเล่นของคุณ (ไม่บังคับ)</label>
+          <input id="userName" type="text" placeholder="เช่น คุณบอส, น้องเมย์" maxlength="30" />
+        </div>
+
+        <div class="form-group">
+          <label>เพศ</label>
+          <div class="segmented">
+            <label class="seg-option"><input type="radio" name="gender" value="male" checked /><span>👨 ชาย</span></label>
+            <label class="seg-option"><input type="radio" name="gender" value="female" /><span>👩 หญิง</span></label>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group"><label for="age">🎂 อายุ (ปี)</label><input id="age" type="number" min="10" max="100" value="25" required /></div>
+          <div class="form-group"><label for="weight">⚖️ น้ำหนัก (กก.)</label><input id="weight" type="number" min="25" max="300" step="0.1" value="65" required /></div>
+        </div>
+        <div class="form-group"><label for="height">📏 ส่วนสูง (ซม.)</label><input id="height" type="number" min="100" max="250" value="170" required /></div>
+
+        <div class="form-group">
+          <label>🎯 เป้าหมาย</label>
+          <div class="goal-picker">
+            <button type="button" class="goal-card-btn" data-goal="-500"><span class="g-icon">📉</span><strong>ลดน้ำหนัก</strong><small>-500 kcal</small></button>
+            <button type="button" class="goal-card-btn active" data-goal="0"><span class="g-icon">⚖️</span><strong>คงน้ำหนัก</strong><small>สมดุล</small></button>
+            <button type="button" class="goal-card-btn" data-goal="300"><span class="g-icon">💪</span><strong>เพิ่มกล้าม</strong><small>+300 kcal</small></button>
+          </div>
+          <select id="goal" class="hidden"><option value="-500">-500</option><option value="-300">-300</option><option value="0" selected>0</option><option value="300">300</option><option value="500">500</option></select>
+        </div>
+
+        <div class="form-group">
+          <label>🏃 กิจกรรมต่อสัปดาห์</label>
+          <div class="activity-pills">
+            <button type="button" class="act-btn" data-activity="1.2"><span>🪑</span><small>นั่ง</small></button>
+            <button type="button" class="act-btn active" data-activity="1.375"><span>🚶</span><small>เบา</small></button>
+            <button type="button" class="act-btn" data-activity="1.55"><span>🏃</span><small>กลาง</small></button>
+            <button type="button" class="act-btn" data-activity="1.725"><span>🏋️</span><small>หนัก</small></button>
+            <button type="button" class="act-btn" data-activity="1.9"><span>🏆</span><small>นักกีฬา</small></button>
+          </div>
+          <select id="activity" class="hidden"><option value="1.2">1.2</option><option value="1.375" selected>1.375</option><option value="1.55">1.55</option><option value="1.725">1.725</option><option value="1.9">1.9</option></select>
+        </div>
+
+        <div class="form-group">
+          <label>🥗 สูตรสารอาหาร</label>
+          <div class="preset-pills">
+            <button type="button" class="preset-pill active" data-preset="balanced">สมดุล</button>
+            <button type="button" class="preset-pill" data-preset="highProtein">เน้นโปรตีน</button>
+            <button type="button" class="preset-pill" data-preset="lowCarb">คาร์บต่ำ</button>
+            <button type="button" class="preset-pill" data-preset="athlete">ออกกำลังหนัก</button>
+          </div>
+          <select id="macroPreset" class="hidden"><option value="balanced" selected>balanced</option><option value="highProtein">highProtein</option><option value="lowCarb">lowCarb</option><option value="athlete">athlete</option></select>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:6px;">
+          <button id="cancelOnboardingBtn" class="btn btn-outline hidden" type="button">ยกเลิก</button>
+          <button id="saveProfileBtn" class="btn btn-primary" type="submit" style="flex:1;min-height:52px;">✅ สร้างโปรไฟล์ & เริ่มใช้งาน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <footer class="footer container">
+    CalFit TH • ค่าพลังงานคำนวณด้วยสมการ Mifflin-St Jeor • ข้อมูลเก็บไว้ในเครื่องของคุณ •
+    <a href="../" style="color:var(--primary);font-weight:700;">← กลับหน้า Portfolio</a>
+  </footer>
+  <script src="variants/app-shared.js?v=7"></script>
+</body>
+</html>

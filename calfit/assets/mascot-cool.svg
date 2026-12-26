@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <radialGradient id="bgCool" cx="35%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#fefce8" />
+      <stop offset="100%" stop-color="#dcfce7" />
+    </radialGradient>
+    <linearGradient id="skinCool" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#15803d" />
+    </linearGradient>
+    <linearGradient id="fleshCool" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ecfccb" />
+      <stop offset="100%" stop-color="#bbf7d0" />
+    </linearGradient>
+    <radialGradient id="pitCool" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#92400e" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="160" rx="38" fill="url(#bgCool)" />
+  <ellipse cx="78" cy="136" rx="34" ry="7" fill="#16a34a" opacity="0.16" />
+  <path d="M77 32 C72 17, 54 14, 52 24 C50 32, 67 35, 77 32 Z" fill="#16a34a" />
+  <path d="M79 32 C84 15, 102 12, 105 22 C107 30, 90 35, 79 32 Z" fill="#22c55e" />
+  <path d="M78 36 L78 27" stroke="#15803d" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M40 86 C26 78, 22 65, 30 58" fill="none" stroke="#15803d" stroke-width="7.5" stroke-linecap="round" />
+  <path d="M116 86 C130 78, 134 65, 126 58" fill="none" stroke="#15803d" stroke-width="7.5" stroke-linecap="round" />
+  <ellipse cx="64" cy="131" rx="9" ry="5.5" fill="#15803d" />
+  <ellipse cx="92" cy="131" rx="9" ry="5.5" fill="#15803d" />
+  <path d="M78 32 C54 32, 42 57, 36 82 C30 107, 45 130, 78 130 C111 130, 126 107, 120 82 C114 57, 102 32, 78 32 Z" fill="url(#skinCool)" />
+  <path d="M78 40 C59 40, 49 61, 44 83 C39 104, 52 122, 78 122 C104 122, 117 104, 112 83 C107 61, 97 40, 78 40 Z" fill="url(#fleshCool)" />
+  <circle cx="78" cy="100" r="19" fill="url(#pitCool)" />
+  <ellipse cx="71" cy="92" rx="6" ry="4" transform="rotate(-25 71 92)" fill="#fef3c7" opacity="0.55" />
+  <rect x="49" y="57" width="26" height="16" rx="6" fill="#0f172a" />
+  <rect x="81" y="57" width="26" height="16" rx="6" fill="#0f172a" />
+  <rect x="73" y="61" width="10" height="4" rx="2" fill="#0f172a" />
+  <path d="M53 60 L61 60 L55 69 L51 69 Z" fill="#38bdf8" opacity="0.55" />
+  <path d="M85 60 L93 60 L87 69 L83 69 Z" fill="#38bdf8" opacity="0.55" />
+  <path d="M70 78 Q78 85 87 77" fill="none" stroke="#1c2921" stroke-width="3.4" stroke-linecap="round" />
+  <path d="M26 36 L29 42 L35 45 L29 48 L26 54 L23 48 L17 45 L23 42 Z" fill="#facc15" />
+  <path d="M134 34 L136 39 L141 41 L136 43 L134 48 L132 43 L127 41 L132 39 Z" fill="#f97316" />
+</svg>

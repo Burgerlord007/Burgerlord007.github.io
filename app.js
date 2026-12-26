@@ -105,6 +105,16 @@
     if (!bar) return;
     bar.replaceChildren();
 
+    const categories = new Set(projectsData.items.map(function (item) {
+      return item.category;
+    }));
+    if (projectsData.items.length <= 1 || categories.size <= 1) {
+      bar.hidden = true;
+      currentFilter = "all";
+      return;
+    }
+
+    bar.hidden = false;
     projectsData.filters.forEach(function (filter) {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -131,6 +141,8 @@
     const filtered = projectsData.items.filter(function (item) {
       return currentFilter === "all" || item.category === currentFilter;
     });
+
+    grid.classList.toggle("is-single", filtered.length === 1);
 
     filtered.forEach(function (project) {
       const card = document.createElement("article");
