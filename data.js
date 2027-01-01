@@ -58,7 +58,7 @@ window.PORTFOLIO_DATA = {
       githubCta: "ดูโปรไฟล์ GitHub",
       quickFacts: [
         { label: "ประสบการณ์", value: "2 เดือน" },
-        { label: "ผลงานที่ใช้งานจริง", value: "1 โครงการ" },
+        { label: "ผลงานที่ใช้งานจริง", value: "2 โครงการ" },
         { label: "พื้นที่ทำงาน", value: "กรุงเทพฯ / Remote" }
       ],
       avatarAlt: "รูปโปรไฟล์ของ ก้องภพ แถมศิริ"
@@ -77,6 +77,20 @@ window.PORTFOLIO_DATA = {
       codeButton: "ดูโค้ดบน GitHub",
       roleLabel: "บทบาท:",
       items: [
+        {
+          id: "jingreutha",
+          category: "fullstack",
+          title: "จริงหรือท้า (Jing Reu Tha) — เกมไพ่ปาร์ตี้เพื่อนซี้ 210 ใบ",
+          summary:
+            "เว็บเกมไพ่จริงหรือท้าสำหรับแก๊งเพื่อนสนิทและเด็กมหาลัย ดีไซน์บอร์ดเกม 3 มิติ อ่านง่าย รองรับโหมดมืด/สว่าง รวมไพ่ 210 ใบ (ไพ่ถาม 120 + ไพ่ท้า 72 + ไพ่พิเศษ 18) พร้อมระบบสังเคราะห์เสียงสบายหูด้วย Web Audio API (โทนมาริมบา/คาลิมบา), ระบบอ่านออกเสียงภาษาไทยอัตโนมัติ, แผงเสียงป่วนวง, ปรับชุดไพ่กลางเกม และดีพลอยขึ้น Google Cloud Run พร้อมโดเมนจริง",
+          role: "ออกแบบ UX/UI, ออกแบบเสียง Web Audio, พัฒนาและดีพลอยขึ้น Cloud Run",
+          year: "2027",
+          tags: ["HTML5 / Tailwind", "JavaScript", "Web Audio API", "Thai Speech API", "Node.js", "Cloud Run"],
+          image: "assets/project-truth-or-dare.svg",
+          imageAlt: "ภาพตัวอย่างเว็บเกมไพ่จริงหรือท้า แสดงไพ่ถาม ไพ่ท้า และไพ่พิเศษ 210 ใบ",
+          demoUrl: "https://jingreutha.cloud.run",
+          codeUrl: "https://github.com/Burgerlord007/Burgerlord007.github.io/tree/main/jingreutha"
+        },
         {
           id: "calfit-th",
           category: "frontend",
@@ -112,7 +126,7 @@ window.PORTFOLIO_DATA = {
         {
           title: "3. เครื่องมือและการทำงานร่วมกับทีม",
           description: "ดูแลโค้ดให้เป็นระเบียบ ทดสอบก่อนปล่อยงาน และขึ้นระบบออนไลน์",
-          items: ["Git & GitHub", "GitHub Pages & Actions", "Docker พื้นฐาน", "Figma (รับแบบจากนักออกแบบ)", "ทดสอบการใช้งานจริง (Testing)"]
+          items: ["Git & GitHub", "GitHub Pages & Actions", "Google Cloud Run", "Docker พื้นฐาน", "Figma (รับแบบจากนักออกแบบ)", "ทดสอบการใช้งานจริง (Testing)"]
         }
       ]
     },
@@ -197,7 +211,7 @@ window.PORTFOLIO_DATA = {
       githubCta: "Visit GitHub",
       quickFacts: [
         { label: "Experience", value: "2 Months" },
-        { label: "Shipped Work", value: "1 Project" },
+        { label: "Shipped Work", value: "2 Projects" },
         { label: "Location", value: "Bangkok / Remote" }
       ],
       avatarAlt: "Profile illustration of Kongpob Theamsiri"
@@ -216,6 +230,20 @@ window.PORTFOLIO_DATA = {
       codeButton: "View Code on GitHub",
       roleLabel: "Role:",
       items: [
+        {
+          id: "jingreutha",
+          category: "fullstack",
+          title: "Jing Reu Tha — 210-Card Thai Truth or Dare Party Game",
+          summary:
+            "A tabletop-inspired 3D flipping card game tailored for close friends and university hangouts. Features 210 curated cards (120 Truths, 72 Dares, 18 Wild action cards), a cozy psychoacoustic Web Audio synthesizer (warm marimba & kalimba with zero harsh tones), Thai Text-to-Speech read-aloud with voice tuning, mid-game deck switching, dark/light themes, and a zero-dependency Node.js server deployed live on Google Cloud Run.",
+          role: "UX/UI Design, Web Audio Sound Design & Full-Stack Deployment",
+          year: "2027",
+          tags: ["HTML5 / Tailwind", "JavaScript", "Web Audio API", "Thai Speech API", "Node.js", "Cloud Run"],
+          image: "assets/project-truth-or-dare.svg",
+          imageAlt: "Preview of Jing Reu Tha 210-card Thai Truth or Dare party game",
+          demoUrl: "https://jingreutha.cloud.run",
+          codeUrl: "https://github.com/Burgerlord007/Burgerlord007.github.io/tree/main/jingreutha"
+        },
         {
           id: "calfit-th",
           category: "frontend",
@@ -251,7 +279,7 @@ window.PORTFOLIO_DATA = {
         {
           title: "3. Workflow & Deployment",
           description: "Keeping code clean, tested, and smoothly deployed to production.",
-          items: ["Git & GitHub", "GitHub Pages & Actions", "Docker Basics", "Figma Handoff", "Automated & Manual Testing"]
+          items: ["Git & GitHub", "GitHub Pages & Actions", "Google Cloud Run", "Docker Basics", "Figma Handoff", "Automated & Manual Testing"]
         }
       ]
     },

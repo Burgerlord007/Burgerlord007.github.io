@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="todTitle">
+  <title id="todTitle">ภาพตัวอย่างเกมไพ่จริงหรือท้า (Jing Reu Tha) — 210 ใบ พร้อมเสียงสบายหูและอ่านออกเสียงภาษาไทย</title>
+  <defs>
+    <linearGradient id="todBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="52%" stop-color="#F7F6F2"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </linearGradient>
+    <linearGradient id="truthGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#134E4A"/>
+    </linearGradient>
+    <linearGradient id="dareGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C2410C"/>
+      <stop offset="100%" stop-color="#7C2D12"/>
+    </linearGradient>
+    <linearGradient id="wildGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#todBg)"/>
+
+  <!-- Main Window Frame -->
+  <rect x="24" y="20" width="592" height="320" rx="20" fill="#FFFFFF" stroke="#E5E2DA" stroke-width="2.5"/>
+
+  <!-- Top App Bar -->
+  <rect x="40" y="36" width="560" height="62" rx="14" fill="#F7F6F2" stroke="#E5E2DA" stroke-width="1.5"/>
+  <rect x="54" y="48" width="38" height="38" rx="11" fill="url(#truthGrad)"/>
+  <text x="73" y="74" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">♠</text>
+  <text x="104" y="64" font-family="sans-serif" font-size="17" font-weight="700" fill="#18181B">จริงหรือท้า (Jing Reu Tha)</text>
+  <text x="104" y="84" font-family="sans-serif" font-size="12" font-weight="600" fill="#6B7280">210-Card Party Game · Cozy Audio · Thai TTS</text>
+
+  <!-- Feature Pills -->
+  <rect x="388" y="52" width="96" height="30" rx="15" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="436" y="71" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#115E59">210 Cards</text>
+  <rect x="494" y="52" width="92" height="30" rx="15" fill="#0F766E"/>
+  <text x="540" y="71" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Cloud Run</text>
+
+  <!-- Left Card: Wild (Gold, tilted) -->
+  <g transform="translate(86, 134) rotate(-8)">
+    <rect width="140" height="184" rx="18" fill="url(#wildGrad)"/>
+    <rect x="9" y="9" width="122" height="166" rx="12" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+    <text x="20" y="30" font-family="sans-serif" font-size="11" font-weight="700" fill="#FEF3C7">★ WILD</text>
+    <text x="70" y="92" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">ไพ่พิเศษ</text>
+    <text x="70" y="114" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#FDE68A">18 Action Cards</text>
+    <rect x="28" y="138" width="84" height="22" rx="11" fill="rgba(0,0,0,0.22)"/>
+    <text x="70" y="153" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Double Dare</text>
+  </g>
+
+  <!-- Right Card: Dare (Terracotta, tilted) -->
+  <g transform="translate(414, 118) rotate(8)">
+    <rect width="146" height="190" rx="18" fill="url(#dareGrad)"/>
+    <rect x="9" y="9" width="128" height="172" rx="12" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.5"/>
+    <text x="20" y="30" font-family="sans-serif" font-size="11" font-weight="700" fill="#FED7AA">♥ DARE</text>
+    <text x="73" y="92" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">ไพ่ท้า</text>
+    <text x="73" y="114" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#FFEDD5">72 Challenges</text>
+    <rect x="31" y="140" width="84" height="24" rx="12" fill="rgba(0,0,0,0.22)"/>
+    <text x="73" y="156" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">30s Timer</text>
+  </g>
+
+  <!-- Center Hero Card: Truth (Teal, upright & elevated) -->
+  <g transform="translate(230, 114)">
+    <rect x="4" y="8" width="180" height="208" rx="20" fill="rgba(15,118,110,0.18)"/>
+    <rect width="180" height="208" rx="20" fill="url(#truthGrad)"/>
+    <rect x="10" y="10" width="160" height="188" rx="14" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+    <text x="22" y="32" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#99F6E4">♠ TRUTH</text>
+    <rect x="108" y="18" width="52" height="20" rx="10" fill="rgba(0,0,0,0.22)"/>
+    <text x="134" y="32" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">120 ใบ</text>
+
+    <text x="90" y="88" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">ไพ่ถามความจริง</text>
+    <text x="90" y="112" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#CCFBF1">4 ระดับ · เพื่อนซี้มหาลัย</text>
+
+    <!-- Cozy Audio + TTS Badges inside card -->
+    <rect x="24" y="132" width="132" height="24" rx="12" fill="rgba(0,0,0,0.22)"/>
+    <text x="90" y="148" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Cozy Marimba + Thai TTS</text>
+
+    <line x1="22" y1="170" x2="158" y2="170" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+    <text x="22" y="186" font-family="sans-serif" font-size="10" font-weight="600" fill="#CCFBF1">jingreutha.cloud.run</text>
+    <text x="158" y="186" text-anchor="end" font-family="sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">3D Flip</text>
+  </g>
+</svg>

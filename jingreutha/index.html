@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>จริงหรือท้า — ฉบับเพื่อนซี้มหาลัย</title>
+  <meta name="description" content="เกมไพ่จริงหรือท้า 210 ใบ สำหรับแก๊งเพื่อนสนิทและเด็กมหาลัย พร้อมเสียงเอฟเฟกต์สบายหูและอ่านออกเสียงภาษาไทย" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta property="og:title" content="จริงหรือท้า — ฉบับเพื่อนซี้มหาลัย" />
+  <meta property="og:description" content="210 ใบจุกๆ (ไพ่ถาม 120 + ไพ่ท้า 72 + ไพ่พิเศษ 18) มีเสียงสบายหู + อ่านออกเสียงภาษาไทย เปิดเล่นบนมือถือกับเพื่อนได้เลย!" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f766e'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='white'>♠</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f7f6f2;
+      --card: #ffffff;
+      --foreground: #18181b;
+      --muted-foreground: #6b7280;
+      --border: #e5e2da;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --background: #111315;
+        --card: #1a1d21;
+        --foreground: #f4f4f5;
+        --muted-foreground: #9ca3af;
+        --border: #2a2f36;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --background: #111315;
+      --card: #1a1d21;
+      --foreground: #f4f4f5;
+      --muted-foreground: #9ca3af;
+      --border: #2a2f36;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Prompt", "Noto Sans Thai", "Sarabun", "Leelawadee UI", "Thonburi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      letter-spacing: -0.005em;
+    }
+
+    /* 3D Tabletop Playing Card */
+    .card-scene {
+      perspective: 1400px;
+    }
+
+    .card-3d {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 440px;
+      min-height: 360px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow:
+        0 20px 40px -14px rgba(0, 0, 0, 0.28),
+        0 6px 14px -4px rgba(0, 0, 0, 0.14);
+    }
+
+    .card-front {
+      transform: rotateY(180deg);
+    }
+
+    /* Subtle luxury paper grain & geometric card-back motif */
+    .card-back-art {
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 84% 85%, rgba(255, 255, 255, 0.07) 0%, transparent 45%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 1px,
+          transparent 1px,
+          transparent 12px
+        );
+    }
+
+    .card-front-sheen {
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(255, 255, 255, 0.14) 0%, transparent 50%),
+        radial-gradient(circle at 88% 92%, rgba(0, 0, 0, 0.18) 0%, transparent 55%);
+    }
+
+    /* Stacked deck cards underneath */
+    .deck-ghost-1 {
+      transform: translateY(8px) scale(0.96) rotate(-1.5deg);
+      opacity: 0.55;
+    }
+
+    .deck-ghost-2 {
+      transform: translateY(15px) scale(0.92) rotate(1.4deg);
+      opacity: 0.28;
+    }
+
+    /* Crisp tactile press feedback */
+    .press {
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .press:active:not(:disabled) {
+      transform: translateY(2px) scale(0.975);
+    }
+
+    /* Smooth entry animations */
+    @keyframes fadeLift {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .anim-enter {
+      animation: fadeLift 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .anim-nudge {
+      animation: nudge 0.28s ease;
+    }
+
+    /* Voice speaking wave bars */
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      display: inline-block;
+      width: 2.5px;
+      height: 11px;
+      border-radius: 2px;
+      background-color: currentColor;
+      animation: wave 0.6s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.14s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.28s; }
+
+    /* Confetti & floating reactions */
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 999;
+      animation: confettiOut 0.85s cubic-bezier(0.16, 0.72, 0.3, 1) forwards;
+    }
+    @keyframes confettiOut {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.35); opacity: 0; }
+    }
+
+    .float-emoji {
+      position: fixed;
+      font-size: 26px;
+      pointer-events: none;
+      z-index: 999;
+      animation: floatUp 0.88s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.75); opacity: 1; }
+      100% { transform: translateY(-84px) scale(1.28); opacity: 0; }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+
+  <div class="max-w-md mx-auto px-4 pt-3 pb-5 flex flex-col min-h-screen">
+
+    <!-- ==================== MINIMAL TOP BAR ==================== -->
+    <header class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border)]">
+      <button id="btn-home" type="button" class="press flex items-center gap-2.5 text-left cursor-pointer group">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base font-bold text-white shadow-sm"
+             style="background: linear-gradient(135deg, #0f766e 0%, #c2410c 100%);">
+          ♠
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold leading-none tracking-tight">จริงหรือท้า</h1>
+          <span class="text-[11px] text-[var(--muted-foreground)] font-medium">เพื่อนซี้มหาลัย</span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5">
+        <button id="btn-voice-toggle" type="button" title="เปิด/ปิดอ่านออกเสียง"
+                class="press h-9 w-9 rounded-xl border border-[var(--border)] bg-[var(--card)] flex items-center justify-center text-sm cursor-pointer">
+          <span id="voice-icon">🗣️</span>
+        </button>
+        <button id="btn-sfx-toggle" type="button" title="เปิด/ปิดเสียงเอฟเฟกต์"
+                class="press h-9 w-9 rounded-xl border border-[var(--border)] bg-[var(--card)] flex items-center justify-center text-sm cursor-pointer">
+          <span id="sfx-icon">🔊</span>
+        </button>
+        <button id="btn-menu" type="button" title="ตั้งค่า / กติกา / เพิ่มไพ่"
+                class="press h-9 px-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+          <span>⚙️</span>
+          <span>เมนู</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: LOBBY ==================== -->
+    <main id="screen-setup" class="flex-1 flex flex-col justify-between gap-5 anim-enter">
+
+      <div class="space-y-5">
+        <!-- Hero -->
+        <div class="flex items-end justify-between gap-3 pt-1">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight leading-tight">เปิดวงกันเลย</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">ใส่ชื่อเพื่อน เลือกชุดไพ่ แล้วแตะจั่วทันที</p>
+          </div>
+          <button id="btn-quick-test" type="button"
+                  class="press shrink-0 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+            <span>🎵</span>
+            <span>ลองเสียง</span>
+          </button>
+        </div>
+
+        <!-- Players (Clean Inline Input + Chips) -->
+        <section class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label for="player-input" class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+              เพื่อนในวง <span id="player-count-badge" class="text-[var(--foreground)] ml-1">0</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <button id="btn-sample-players" type="button"
+                      class="press text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+                + ใส่ตัวอย่าง
+              </button>
+              <button id="btn-clear-players" type="button"
+                      class="press hidden text-xs font-semibold text-red-500 cursor-pointer">
+                ล้าง
+              </button>
+            </div>
+          </div>
+
+          <form id="player-form" class="flex gap-2">
+            <input id="player-input" type="text" maxlength="16" placeholder="พิมพ์ชื่อเพื่อน เช่น บาส, มินท์..."
+                   class="flex-1 min-w-0 h-11 px-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[#0f766e]" />
+            <button type="submit"
+                    class="press h-11 px-4 rounded-2xl text-sm font-bold text-white shrink-0 cursor-pointer"
+                    style="background-color: #0f766e;">
+              เพิ่ม
+            </button>
+          </form>
+
+          <div id="player-chips" class="flex flex-wrap gap-1.5 min-h-[28px]"></div>
+        </section>
+
+        <!-- 2x2 Compact Visual Deck Grid -->
+        <section class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">เลือกชุดไพ่</span>
+            <span id="selected-deck-summary" class="text-xs font-bold">0 ใบ</span>
+          </div>
+
+          <div id="level-selector" class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-level="chill"
+                    class="level-btn press text-left p-3.5 rounded-2xl border-2 flex flex-col justify-between gap-2.5 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">😂</span>
+                <span class="level-check w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold">✓</span>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold leading-tight">อุ่นเครื่อง</div>
+                <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">ฮาๆ เบาๆ • 50 ใบ</div>
+              </div>
+            </button>
+
+            <button type="button" data-level="juicy"
+                    class="level-btn press text-left p-3.5 rounded-2xl border-2 flex flex-col justify-between gap-2.5 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">🕵️</span>
+                <span class="level-check w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold">✓</span>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold leading-tight">ล้วงลับ</div>
+                <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">แฉความลับ • 57 ใบ</div>
+              </div>
+            </button>
+
+            <button type="button" data-level="deep"
+                    class="level-btn press text-left p-3.5 rounded-2xl border-2 flex flex-col justify-between gap-2.5 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">💭</span>
+                <span class="level-check w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold">✓</span>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold leading-tight">เผาเพื่อนซี้</div>
+                <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">เปิดใจตรงๆ • 35 ใบ</div>
+              </div>
+            </button>
+
+            <button type="button" data-level="spicy"
+                    class="level-btn press text-left p-3.5 rounded-2xl border-2 flex flex-col justify-between gap-2.5 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">🌶️</span>
+                <span class="level-check w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold">✓</span>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold leading-tight">แซ่บวัดใจ</div>
+                <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">ดึกแล้วค่อยเปิด • 50 ใบ</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Clean Option Pills -->
+          <div class="flex flex-wrap gap-2 pt-0.5">
+            <button id="pill-wild" type="button"
+                    class="press px-3 py-1.5 rounded-full border text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <span>⚡</span><span>ไพ่พิเศษ +18</span>
+            </button>
+            <button id="pill-norepeat" type="button"
+                    class="press px-3 py-1.5 rounded-full border text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <span>🔥</span><span>ห้ามจริงเกิน 2 ตาติด</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Primary Start CTA -->
+      <div class="space-y-2 pt-2">
+        <button id="btn-start-game" type="button"
+                class="press w-full h-14 rounded-2xl text-base font-extrabold text-white shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+                style="background: linear-gradient(135deg, #0f766e 0%, #0d9488 48%, #c2410c 100%);">
+          <span id="start-cta-label">เริ่มเกมเลย</span>
+        </button>
+        <p id="setup-hint" class="text-center text-[11px] text-[var(--muted-foreground)]">
+          ไม่ใส่ชื่อก็เล่นแบบจั่วด่วนได้ทันที
+        </p>
+      </div>
+    </main>
+
+    <!-- ==================== SCREEN 2: CARD STAGE ==================== -->
+    <main id="screen-game" class="hidden flex-1 flex flex-col justify-between gap-3">
+
+      <!-- Slim Turn Bar -->
+      <section class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="player-avatar"
+                 class="w-10 h-10 rounded-2xl flex items-center justify-center text-sm font-extrabold text-white shrink-0 shadow-xs"
+                 style="background-color: #0f766e;">
+              ?
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h2 id="current-player-name" class="text-lg font-extrabold leading-tight truncate">ผู้เล่น</h2>
+                <span id="combo-badge" class="hidden text-[11px] font-extrabold px-1.5 py-0.5 rounded-md shrink-0"
+                      style="background-color: rgba(234, 88, 12, 0.14); color: #ea580c;"></span>
+              </div>
+              <div class="text-[11px] text-[var(--muted-foreground)] flex items-center gap-1.5">
+                <span id="round-counter">ตาที่ 1</span>
+                <span>·</span>
+                <span id="deck-remaining">ถาม 0 · ท้า 0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-spin-player" type="button" title="สุ่มคนต่อไป"
+                    class="press h-9 px-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold flex items-center gap-1 cursor-pointer">
+              <span>🎯</span><span>สุ่มคน</span>
+            </button>
+            <button id="btn-end-game" type="button" title="สรุปผลและฉายา"
+                    class="press h-9 w-9 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm flex items-center justify-center cursor-pointer">
+              🏆
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Player Chips (only when named) -->
+        <div id="player-strip" class="hidden flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </section>
+
+      <!-- HERO: 3D DESIGNER PLAYING CARD -->
+      <section class="relative flex-1 flex items-center justify-center py-1">
+        <div class="relative w-full max-w-[340px] mx-auto">
+          <!-- Deck depth cards -->
+          <div class="absolute inset-0 rounded-[26px] border border-[var(--border)] bg-[var(--card)] deck-ghost-2 pointer-events-none"></div>
+          <div class="absolute inset-0 rounded-[26px] border border-[var(--border)] bg-[var(--card)] deck-ghost-1 pointer-events-none"></div>
+
+          <div class="card-scene">
+            <div id="active-card" class="card-3d">
+
+              <!-- CARD BACK -->
+              <div id="card-back-face"
+                   class="card-face card-back card-back-art p-4 text-white cursor-pointer select-none"
+                   style="background: linear-gradient(155deg, #162a2d 0%, #1d2532 52%, #2c1e1b 100%);">
+                <div class="flex-1 rounded-[18px] border border-white/15 p-4 flex flex-col justify-between">
+                  <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-white/65">
+                    <span>♠ ถาม</span>
+                    <span>ท้า ♥</span>
+                  </div>
+
+                  <div class="text-center space-y-2.5 my-auto px-2">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-2xl">
+                      🃏
+                    </div>
+                    <div id="card-back-prompt" class="text-xl font-extrabold tracking-tight">
+                      พร้อมจั่วไพ่!
+                    </div>
+                    <p class="text-xs text-white/70">แตะกลางไพ่เพื่อสุ่ม หรือเลือกด้านล่าง</p>
+                  </div>
+
+                  <div class="flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-white/55">
+                    <span>♥ ท้า</span>
+                    <span>ถาม ♠</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CARD FRONT (Also handles Penalty flip cleanly!) -->
+              <div id="card-front-face" class="card-face card-front card-front-sheen p-3.5 text-white">
+                <div class="flex-1 rounded-[18px] border border-white/20 p-4 flex flex-col justify-between">
+
+                  <!-- Top Corner Index -->
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span id="card-suit-icon" class="text-base shrink-0">💬</span>
+                      <span id="card-type-badge" class="text-xs font-extrabold tracking-wide truncate">ไพ่ถาม</span>
+                    </div>
+                    <span id="card-level-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-black/20 shrink-0">
+                      😂 อุ่นเครื่อง
+                    </span>
+                  </div>
+
+                  <!-- Main Prompt (Hero Typography) -->
+                  <div class="my-auto py-3 text-center space-y-3">
+                    <p id="card-text" class="text-xl sm:text-[22px] font-extrabold leading-snug break-words">
+                      คำถามจะปรากฏที่นี่
+                    </p>
+                    <p id="card-subnote" class="hidden text-xs text-white/85 bg-black/15 rounded-xl px-3 py-1.5 leading-relaxed"></p>
+
+                    <!-- Clean Inline Pill Controls (Speak + Timer) -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                      <button id="btn-read-aloud" type="button"
+                              class="press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/20 hover:bg-black/30 text-xs font-bold text-white cursor-pointer">
+                        <span id="read-aloud-icon">🗣️</span>
+                        <span id="read-aloud-label">ฟังซ้ำ</span>
+                      </button>
+
+                      <button id="btn-timer-toggle" type="button"
+                              class="hidden press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/20 hover:bg-black/30 text-xs font-bold text-white cursor-pointer">
+                        <span>⏱️</span>
+                        <span id="timer-display">30 วิ</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Index + Veto / Reroll -->
+                  <div class="flex items-center justify-between text-[11px] text-white/80 pt-2 border-t border-white/15">
+                    <span id="card-number-label">#1</span>
+                    <button id="btn-redraw" type="button"
+                            class="press font-bold hover:text-white cursor-pointer flex items-center gap-1">
+                      <span>🔄</span>
+                      <span id="redraw-label">เปลี่ยนใบ</span>
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTION DOCK (3 Crisp Mutually-Exclusive States) -->
+      <section class="space-y-2.5">
+
+        <!-- State A: Choose Card -->
+        <div id="actions-choose" class="space-y-2">
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="btn-pick-truth" type="button"
+                    class="press h-14 rounded-2xl text-white font-extrabold text-base shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                    style="background: linear-gradient(145deg, #0f766e 0%, #0d9488 100%);">
+              <span id="truth-btn-icon">💬</span>
+              <span id="truth-btn-label">ไพ่ถาม</span>
+            </button>
+
+            <button id="btn-pick-dare" type="button"
+                    class="press h-14 rounded-2xl text-white font-extrabold text-base shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                    style="background: linear-gradient(145deg, #c2410c 0%, #ea580c 100%);">
+              <span>🔥</span>
+              <span>ไพ่ท้า</span>
+            </button>
+          </div>
+
+          <button id="btn-pick-random" type="button"
+                  class="press w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+            <span>🎲</span>
+            <span>สุ่มวัดดวง (ลุ้นไพ่พิเศษ!)</span>
+          </button>
+        </div>
+
+        <!-- State B: Resolve Card -->
+        <div id="actions-resolve" class="hidden space-y-2 anim-enter">
+          <button id="btn-done" type="button"
+                  class="press w-full h-14 rounded-2xl text-white text-base font-extrabold shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  style="background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);">
+            <span>✅</span>
+            <span>ผ่านแล้ว!</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="btn-joker" type="button"
+                    class="press h-11 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+              <span>🃏</span>
+              <span id="joker-btn-text">โจ๊กเกอร์ (2)</span>
+            </button>
+
+            <button id="btn-penalty" type="button"
+                    class="press h-11 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer border"
+                    style="background-color: rgba(225, 29, 72, 0.10); border-color: rgba(225, 29, 72, 0.3); color: #e11d48;">
+              <span>😈</span>
+              <span>รับบทลงโทษ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- State C: Confirm Penalty (Rendered on Card Front!) -->
+        <div id="actions-penalty" class="hidden space-y-2 anim-enter">
+          <button id="btn-penalty-confirm" type="button"
+                  class="press w-full py-3.5 rounded-2xl text-white text-base font-extrabold shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  style="background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);">
+            <span>😈</span>
+            <span>รับโทษแล้ว → คนถัดไป</span>
+          </button>
+        </div>
+
+        <!-- Slim Cozy Soundboard -->
+        <div class="grid grid-cols-4 gap-1.5 pt-0.5">
+          <button type="button" data-sfx="busted"
+                  class="sfx-pad press py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold flex items-center justify-center gap-1 cursor-pointer">
+            <span>🔔</span><span>จับโป๊ะ</span>
+          </button>
+          <button type="button" data-sfx="shock"
+                  class="sfx-pad press py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold flex items-center justify-center gap-1 cursor-pointer">
+            <span>😮</span><span>อุ๊ยแรง</span>
+          </button>
+          <button type="button" data-sfx="drum"
+                  class="sfx-pad press py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold flex items-center justify-center gap-1 cursor-pointer">
+            <span>🥁</span><span>แท่นแท๊น</span>
+          </button>
+          <button type="button" data-sfx="clap"
+                  class="sfx-pad press py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold flex items-center justify-center gap-1 cursor-pointer">
+            <span>✨</span><span>ปังมาก</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== SCREEN 3: SUMMARY ==================== -->
+    <main id="screen-summary" class="hidden flex-1 flex flex-col justify-between gap-5 anim-enter">
+      <div class="space-y-4">
+        <section class="rounded-3xl bg-[var(--card)] border border-[var(--border)] p-5 text-center space-y-1.5">
+          <div class="text-4xl">🏆</div>
+          <h2 class="text-xl font-extrabold">สรุปผลคืนนี้</h2>
+          <p id="summary-subtitle" class="text-xs text-[var(--muted-foreground)]">0 ตา · 0 ใบ</p>
+        </section>
+
+        <section id="awards-section" class="space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] px-1">ฉายาประจำวง</h3>
+          <div id="awards-list" class="space-y-2"></div>
+        </section>
+
+        <section class="space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] px-1">คะแนน</h3>
+          <div id="leaderboard-list" class="space-y-1.5"></div>
+        </section>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-2">
+        <button id="btn-resume-game" type="button"
+                class="press h-12 rounded-2xl border border-[var(--border)] bg-[var(--card)] text-sm font-bold cursor-pointer">
+          ← เล่นต่อ
+        </button>
+        <button id="btn-new-game" type="button"
+                class="press h-12 rounded-2xl text-sm font-extrabold text-white cursor-pointer"
+                style="background-color: #0f766e;">
+          เริ่มวงใหม่
+        </button>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ==================== UNIFIED MENU / SETTINGS MODAL ==================== -->
+  <div id="modal-menu" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[var(--card)] border-t sm:border border-[var(--border)] rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl anim-enter max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">ตั้งค่าและตัวช่วย</h3>
+        <button id="btn-close-menu" type="button" class="press w-8 h-8 rounded-full bg-[var(--background)] flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- Clean 3-Tab Switcher inside Menu -->
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-xs font-bold">
+        <button type="button" data-menu-tab="voice" class="menu-tab press py-2 rounded-xl cursor-pointer">🎙️ เสียงพูด</button>
+        <button type="button" data-menu-tab="custom" class="menu-tab press py-2 rounded-xl cursor-pointer">✍️ เพิ่มไพ่</button>
+        <button type="button" data-menu-tab="rules" class="menu-tab press py-2 rounded-xl cursor-pointer">📖 กติกา</button>
+      </div>
+
+      <!-- TAB 1: VOICE & LIVE DECK SWITCHER -->
+      <div id="tab-voice" class="menu-panel space-y-4">
+        <div class="space-y-2">
+          <label for="voice-select" class="text-xs font-bold block">เลือกเสียงภาษาไทยในเครื่อง</label>
+          <select id="voice-select"
+                  class="w-full h-10 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[#0f766e]">
+            <option value="">กำลังโหลดเสียงภาษาไทย...</option>
+          </select>
+          <p id="voice-quality-note" class="text-[11px] text-[var(--muted-foreground)]"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="space-y-1 block">
+            <span class="text-xs font-bold flex justify-between">
+              <span>ความเร็ว</span>
+              <span id="voice-rate-val" class="text-[var(--muted-foreground)] font-normal">0.94x</span>
+            </span>
+            <input id="voice-rate" type="range" min="0.8" max="1.15" step="0.02" value="0.94"
+                   class="w-full accent-[#0f766e] cursor-pointer" />
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-xs font-bold flex justify-between">
+              <span>โทนเสียง</span>
+              <span id="voice-pitch-val" class="text-[var(--muted-foreground)] font-normal">1.00</span>
+            </span>
+            <input id="voice-pitch" type="range" min="0.85" max="1.15" step="0.02" value="1.0"
+                   class="w-full accent-[#0f766e] cursor-pointer" />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-voice-preview" type="button"
+                  class="press py-2.5 rounded-xl text-xs font-extrabold text-white cursor-pointer"
+                  style="background-color: #0f766e;">
+            ▶️ ลองฟังเสียง
+          </button>
+          <button id="btn-theme-toggle" type="button"
+                  class="press py-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+            🌓 สลับธีมมืด/สว่าง
+          </button>
+        </div>
+
+        <!-- Mid-Game Deck Hot-Swap (Great for college parties heating up!) -->
+        <div id="midgame-deck-box" class="hidden pt-3 border-t border-[var(--border)] space-y-2">
+          <div class="text-xs font-bold">🌶️ ปรับชุดไพ่กลางเกม (คะแนนยังอยู่ครบ!)</div>
+          <div id="midgame-level-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CUSTOM CARDS -->
+      <div id="tab-custom" class="menu-panel hidden space-y-3">
+        <form id="custom-card-form" class="space-y-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center justify-center gap-1.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-bold cursor-pointer">
+              <input type="radio" name="customType" value="truth" checked class="accent-[#0f766e]" />
+              <span>💬 ไพ่ถาม</span>
+            </label>
+            <label class="flex items-center justify-center gap-1.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-bold cursor-pointer">
+              <input type="radio" name="customType" value="dare" class="accent-[#ea580c]" />
+              <span>🔥 ไพ่ท้า</span>
+            </label>
+          </div>
+          <textarea id="custom-card-text" rows="2" maxlength="160" required
+                    placeholder="ใส่คำถามอินไซด์ของแก๊ง..."
+                    class="w-full p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[#0f766e] resize-none"></textarea>
+          <button type="submit"
+                  class="press w-full py-2.5 rounded-xl text-xs font-extrabold text-white cursor-pointer"
+                  style="background-color: #0f766e;">
+            ＋ เพิ่มเข้าสำรับทันที
+          </button>
+        </form>
+
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-[11px] text-[var(--muted-foreground)]">
+            <span>ไพ่ของแก๊ง</span>
+            <span id="custom-count-label">0 ใบ</span>
+          </div>
+          <div id="custom-cards-list" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ULTRA-CONCISE 4-POINT RULES -->
+      <div id="tab-rules" class="menu-panel hidden space-y-2.5 text-xs leading-relaxed">
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <strong>1. เลือกจั่ว:</strong> ถึงตาใคร กด <strong>💬 ไพ่ถาม</strong>, <strong>🔥 ไพ่ท้า</strong> หรือแตะกลางไพ่เพื่อสุ่มวัดดวง (มีไพ่พิเศษ 18 ใบ)
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <strong>2. ห้ามเนียน:</strong> เลือก "ถาม" ติดกันได้สูงสุด 2 ตา ตาที่ 3 บังคับ "ท้า" อัตโนมัติ
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <strong>3. ข้าม / วีโต้ / โทษ:</strong> ทุกคนมีโจ๊กเกอร์ 2 ใบ ถ้าทั้งวงเห็นว่าแรงไปกด <em>เปลี่ยนใบ</em> ได้ฟรี หากเบี้ยวให้กด <em>รับบทลงโทษ</em>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <strong>4. กฎเหล็กแก๊งเพื่อน:</strong> แฉจบแค่ในวง ห้ามแอบถ่ายคลิปถ้าเพื่อนไม่โอเค 🤝
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-bold text-white shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 max-w-[90vw] text-center"
+       style="background-color: #18181b;">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COZY PSYCHOACOUSTIC SOUND ENGINE (Warm Marimba, Kalimba & Wood Taps)
+    // =========================================================================
+    const SoundFX = (() => {
+      let ctx = null;
+      let masterBus = null;
+      let enabled = true;
+
+      const NOTE = {
+        A3: 220.00, C4: 261.63, D4: 293.66, E4: 329.63, G4: 392.00, A4: 440.00,
+        C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880.00, C6: 1046.50
+      };
+      const PENTA_SPIN = [NOTE.C5, NOTE.D5, NOTE.E5, NOTE.G5, NOTE.A5];
+
+      function ensureBus() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          ctx = new AudioCtx();
+
+          const warmthFilter = ctx.createBiquadFilter();
+          warmthFilter.type = 'lowpass';
+          warmthFilter.frequency.value = 2150;
+          warmthFilter.Q.value = 0.65;
+
+          const limiter = ctx.createDynamicsCompressor();
+          limiter.threshold.value = -16;
+          limiter.knee.value = 20;
+          limiter.ratio.value = 4;
+          limiter.attack.value = 0.01;
+          limiter.release.value = 0.18;
+
+          const masterGain = ctx.createGain();
+          masterGain.gain.value = 0.88;
+
+          warmthFilter.connect(limiter);
+          limiter.connect(masterGain);
+          masterGain.connect(ctx.destination);
+          masterBus = warmthFilter;
+        }
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return { c: ctx, out: masterBus };
+      }
+
+      function marimba(freq, startTime, duration = 0.32, vol = 0.16) {
+        const bus = ensureBus();
+        if (!bus) return;
+        const { c, out } = bus;
+
+        const o1 = c.createOscillator();
+        const g1 = c.createGain();
+        o1.type = 'sine';
+        o1.frequency.setValueAtTime(freq, startTime);
+        g1.gain.setValueAtTime(0.0001, startTime);
+        g1.gain.linearRampToValueAtTime(vol, startTime + 0.014);
+        g1.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+        o1.connect(g1); g1.connect(out);
+        o1.start(startTime); o1.stop(startTime + duration + 0.03);
+
+        const o2 = c.createOscillator();
+        const g2 = c.createGain();
+        o2.type = 'sine';
+        o2.frequency.setValueAtTime(freq * 2, startTime);
+        g2.gain.setValueAtTime(0.0001, startTime);
+        g2.gain.linearRampToValueAtTime(vol * 0.22, startTime + 0.01);
+        g2.gain.exponentialRampToValueAtTime(0.0001, startTime + Math.min(0.11, duration * 0.45));
+        o2.connect(g2); g2.connect(out);
+        o2.start(startTime); o2.stop(startTime + Math.min(0.13, duration * 0.5));
+      }
+
+      function kalimba(freq, startTime, duration = 0.42, vol = 0.13) {
+        const bus = ensureBus();
+        if (!bus) return;
+        const { c, out } = bus;
+
+        const o1 = c.createOscillator();
+        const g1 = c.createGain();
+        o1.type = 'sine';
+        o1.frequency.setValueAtTime(freq, startTime);
+        g1.gain.setValueAtTime(0.0001, startTime);
+        g1.gain.linearRampToValueAtTime(vol, startTime + 0.016);
+        g1.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+        o1.connect(g1); g1.connect(out);
+        o1.start(startTime); o1.stop(startTime + duration + 0.03);
+
+        const o2 = c.createOscillator();
+        const g2 = c.createGain();
+        o2.type = 'triangle';
+        o2.frequency.setValueAtTime(freq * 2, startTime);
+        g2.gain.setValueAtTime(0.0001, startTime);
+        g2.gain.linearRampToValueAtTime(vol * 0.14, startTime + 0.012);
+        g2.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.55);
+        o2.connect(g2); g2.connect(out);
+        o2.start(startTime); o2.stop(startTime + duration * 0.6);
+      }
+
+      function woodTap(baseFreq, startTime, vol = 0.13, dur = 0.055) {
+        const bus = ensureBus();
+        if (!bus) return;
+        const { c, out } = bus;
+        const f = baseFreq * (0.97 + Math.random() * 0.06);
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f, startTime);
+        o.frequency.exponentialRampToValueAtTime(f * 0.72, startTime + dur);
+        g.gain.setValueAtTime(0.0001, startTime);
+        g.gain.linearRampToValueAtTime(vol, startTime + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+        o.connect(g); g.connect(out);
+        o.start(startTime); o.stop(startTime + dur + 0.02);
+      }
+
+      function bubblePop(startTime, startFreq = 350, endFreq = 590, dur = 0.075, vol = 0.13) {
+        const bus = ensureBus();
+        if (!bus) return;
+        const { c, out } = bus;
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(startFreq, startTime);
+        o.frequency.exponentialRampToValueAtTime(endFreq, startTime + dur);
+        g.gain.setValueAtTime(0.0001, startTime);
+        g.gain.linearRampToValueAtTime(vol, startTime + 0.014);
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+        o.connect(g); g.connect(out);
+        o.start(startTime); o.stop(startTime + dur + 0.02);
+      }
+
+      function softPaperBrush(startTime, duration = 0.16, vol = 0.09) {
+        const bus = ensureBus();
+        if (!bus) return;
+        const { c, out } = bus;
+        const bufferSize = Math.max(1, Math.floor(c.sampleRate * duration));
+        const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+        const data = buffer.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          last = (last + 0.08 * (Math.random() * 2 - 1)) / 1.08;
+          data[i] = last * 3.2;
+        }
+        const src = c.createBufferSource();
+        src.buffer = buffer;
+        const bp = c.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.Q.value = 0.9;
+        bp.frequency.setValueAtTime(620, startTime);
+        bp.frequency.exponentialRampToValueAtTime(1250, startTime + duration);
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.0001, startTime);
+        g.gain.linearRampToValueAtTime(vol, startTime + duration * 0.35);
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+        src.connect(bp); bp.connect(g); g.connect(out);
+        src.start(startTime); src.stop(startTime + duration + 0.02);
+      }
+
+      return {
+        isEnabled: () => enabled,
+        toggle() {
+          enabled = !enabled;
+          if (enabled) this.playClick();
+          return enabled;
+        },
+        playClick() {
+          const bus = ensureBus();
+          if (bus) woodTap(470, bus.c.currentTime, 0.12, 0.05);
+        },
+        playSoftPop() {
+          const bus = ensureBus();
+          if (bus) bubblePop(bus.c.currentTime, 360, 610, 0.08, 0.13);
+        },
+        playCardFlip() {
+          const bus = ensureBus();
+          if (!bus) return;
+          const now = bus.c.currentTime;
+          softPaperBrush(now, 0.15, 0.10);
+          woodTap(330, now + 0.085, 0.08, 0.055);
+        },
+        playTruth() {
+          const bus = ensureBus();
+          if (!bus) return;
+          this.playCardFlip();
+          const now = bus.c.currentTime + 0.08;
+          kalimba(NOTE.C5, now, 0.34, 0.12);
+          kalimba(NOTE.E5, now + 0.085, 0.36, 0.12);
+          kalimba(NOTE.G5, now + 0.17, 0.44, 0.13);
+        },
+        playDare() {
+          const bus = ensureBus();
+          if (!bus) return;
+          this.playCardFlip();
+          const now = bus.c.currentTime + 0.07;
+          marimba(NOTE.G4, now, 0.22, 0.14);
+          marimba(NOTE.A4, now + 0.075, 0.22, 0.14);
+          marimba(NOTE.C5, now + 0.15, 0.28, 0.15);
+          kalimba(NOTE.E5, now + 0.22, 0.42, 0.13);
+        },
+        playWild() {
+          const bus = ensureBus();
+          if (!bus) return;
+          this.playCardFlip();
+          const now = bus.c.currentTime + 0.06;
+          [NOTE.C5, NOTE.D5, NOTE.E5, NOTE.G5, NOTE.A5, NOTE.C6].forEach((n, i) => {
+            kalimba(n, now + i * 0.055, 0.42, 0.10);
+          });
+        },
+        playSuccess() {
+          const bus = ensureBus();
+          if (!bus) return;
+          const now = bus.c.currentTime;
+          marimba(NOTE.C5, now, 0.28, 0.14);
+          marimba(NOTE.E5, now + 0.075, 0.30, 0.14);
+          kalimba(NOTE.G5, now + 0.15, 0.38, 0.14);
+          kalimba(NOTE.C6, now + 0.225, 0.52, 0.14);
+          marimba(NOTE.C4, now + 0.225, 0.48, 0.10);
+        },
+        playSkip() {
+          const bus = ensureBus();
+          if (!bus) return;
+          const now = bus.c.currentTime;
+          marimba(NOTE.E5, now, 0.20, 0.11);
+          marimba(NOTE.D5, now + 0.085, 0.22, 0.11);
+          marimba(NOTE.C5, now + 0.17, 0.30, 0.12);
+        },
+        playPenalty() {
+          const bus = ensureBus();
+          if (!bus) return;
+          const now = bus.c.currentTime;
+          marimba(NOTE.G4, now, 0.24, 0.14);
+          marimba(NOTE.E4, now + 0.14, 0.24, 0.14);
+          marimba(NOTE.D4, now + 0.28, 0.24, 0.14);
+          marimba(NOTE.C4, now + 0.42, 0.46, 0.15);
+        },
+        playTick(urgent = false) {
+          const bus = ensureBus();
+          if (bus) woodTap(urgent ? NOTE.D5 : NOTE.A4, bus.c.currentTime, urgent ? 0.11 : 0.08, 0.05);
+        },
+        playTimeUp() {
+          const bus = ensureBus();
+          if (!bus) return;
+          const now = bus.c.currentTime;
+          kalimba(NOTE.G5, now, 0.42, 0.12);
+          kalimba(NOTE.E5, now + 0.16, 0.42, 0.12);
+          kalimba(NOTE.C5, now + 0.32, 0.58, 0.13);
+        },
+        playSpinTick(step = 0) {
+          const bus = ensureBus();
+          if (bus) woodTap(PENTA_SPIN[step % PENTA_SPIN.length], bus.c.currentTime, 0.10, 0.045);
+        },
+        playFanfare() {
+          const bus = ensureBus();
+          if (!bus) return;
+          const now = bus.c.currentTime;
+          marimba(NOTE.C4, now, 0.55, 0.11);
+          kalimba(NOTE.C5, now, 0.35, 0.12);
+          kalimba(NOTE.E5, now + 0.11, 0.35, 0.12);
+          kalimba(NOTE.G5, now + 0.22, 0.38, 0.13);
+          kalimba(NOTE.A5, now + 0.33, 0.40, 0.12);
+          kalimba(NOTE.C6, now + 0.44, 0.65, 0.14);
+          marimba(NOTE.G4, now + 0.44, 0.60, 0.10);
+        },
+        playBusted() {
+          const bus = ensureBus();
+          if (!bus) return;
+          const now = bus.c.currentTime;
+          bubblePop(now, 440, 660, 0.09, 0.14);
+          marimba(NOTE.G5, now + 0.10, 0.22, 0.13);
+          bubblePop(now + 0.22, 520, 740, 0.09, 0.13);
+          marimba(NOTE.E5, now + 0.32, 0.30, 0.13);
+        },
+        playShock() {
+          const bus = ensureBus();
+          if (!bus) return;
+          const now = bus.c.currentTime;
+          marimba(NOTE.G4, now, 0.18, 0.13);
+          bubblePop(now + 0.11, 390, 680, 0.12, 0.14);
+          kalimba(NOTE.A5, now + 0.22, 0.36, 0.12);
+        },
+        playDrumBaDumTss() {
+          const bus = ensureBus();
+          if (!bus) return;
+          const now = bus.c.currentTime;
+          woodTap(210, now, 0.17, 0.10);
+          woodTap(165, now + 0.14, 0.18, 0.12);
+          softPaperBrush(now + 0.29, 0.28, 0.11);
+          kalimba(NOTE.G5, now + 0.30, 0.28, 0.07);
+        },
+        playClapCheer() {
+          const bus = ensureBus();
+          if (!bus) return;
+          const now = bus.c.currentTime;
+          [0, 0.09, 0.18, 0.27].forEach((offset) => softPaperBrush(now + offset, 0.055, 0.08));
+          kalimba(NOTE.E5, now + 0.06, 0.32, 0.11);
+          kalimba(NOTE.G5, now + 0.14, 0.36, 0.12);
+          kalimba(NOTE.C6, now + 0.22, 0.48, 0.13);
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 2. HUMAN-FEEL THAI VOICE READER (Natural Priority + Conversational Pauses)
+    // =========================================================================
+    const VoiceReader = (() => {
+      const supported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+      let enabled = true;
+      let speaking = false;
+      let selectedVoiceURI = '';
+      let rate = 0.94;
+      let pitch = 1.0;
+      let pendingTimeout = null;
+      let speechSessionId = 0;
+      let onStateChange = () => {};
+      let onVoicesUpdated = () => {};
+
+      function scoreThaiVoice(v) {
+        const name = (v.name || '').toLowerCase();
+        let score = 0;
+        if (/natural|neural|online/i.test(name)) score += 120;
+        if (/premwadee|niwat/i.test(name)) score += 60;
+        if (/siri|enhanced|premium/i.test(name)) score += 90;
+        if (/google/i.test(name)) score += 45;
+        if (/kanya|narisa|achara/i.test(name)) score += 25;
+        if (!v.localService) score += 20;
+        return score;
+      }
+
+      function getThaiVoices() {
+        if (!supported) return [];
+        const voices = window.speechSynthesis.getVoices() || [];
+        return voices
+          .filter((v) => v.lang && v.lang.toLowerCase().startsWith('th'))
+          .sort((a, b) => scoreThaiVoice(b) - scoreThaiVoice(a));
+      }
+
+      function pickVoice() {
+        const thVoices = getThaiVoices();
+        if (thVoices.length === 0) return null;
+        if (selectedVoiceURI) {
+          const found = thVoices.find((v) => v.voiceURI === selectedVoiceURI);
+          if (found) return found;
+        }
+        return thVoices[0];
+      }
+
+      function notifyVoices() { onVoicesUpdated(getThaiVoices(), pickVoice()); }
+      if (supported) {
+        notifyVoices();
+        window.speechSynthesis.onvoiceschanged = () => notifyVoices();
+      }
+
+      function sanitizeForSpeech(text) {
+        return String(text || '')
+          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '')
+          .replace(/[•|★♠♥⚡🎯🔄💬🔥😈🃏⏱️·]/g, ' ')
+          .replace(/['"“”]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function chunkForHumanProsody(cleanText) {
+        const parts = cleanText.split(/(?<=[?!.])\s+|\s+—\s+/).map((s) => s.trim()).filter(Boolean);
+        return parts.length > 0 ? parts : [cleanText];
+      }
+
+      function setSpeaking(val) {
+        speaking = val;
+        onStateChange(val);
+      }
+
+      return {
+        isSupported: () => supported,
+        isEnabled: () => enabled,
+        isSpeaking: () => speaking,
+        isNaturalVoice: (v) => Boolean(v && /natural|neural|online|siri|enhanced|premium/i.test(v.name || '')),
+        getThaiVoices,
+        getCurrentVoice: () => pickVoice(),
+        setSelectedVoice(uri) { selectedVoiceURI = uri || ''; },
+        setRate(r) { rate = Math.min(1.2, Math.max(0.75, Number(r) || 0.94)); },
+        setPitch(p) { pitch = Math.min(1.2, Math.max(0.8, Number(p) || 1.0)); },
+        setStateListener(fn) { onStateChange = fn; },
+        setVoicesListener(fn) { onVoicesUpdated = fn; notifyVoices(); },
+        toggle() {
+          enabled = !enabled;
+          if (!enabled) this.stop();
+          return enabled;
+        },
+        stop() {
+          speechSessionId += 1;
+          clearTimeout(pendingTimeout);
+          if (supported) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+          setSpeaking(false);
+        },
+        speak(rawText, { force = false, delayMs = 240 } = {}) {
+          if (!supported) {
+            if (force) showToast('เบราว์เซอร์นี้ยังไม่รองรับเสียงอ่าน');
+            return;
+          }
+          if (!enabled && !force) return;
+          const clean = sanitizeForSpeech(rawText);
+          if (!clean) return;
+
+          this.stop();
+          const mySession = speechSessionId;
+          const chunks = chunkForHumanProsody(clean);
+
+          const speakChunk = (idx) => {
+            if (mySession !== speechSessionId) return;
+            if (idx >= chunks.length) { setSpeaking(false); return; }
+            try {
+              const utter = new SpeechSynthesisUtterance(chunks[idx]);
+              const v = pickVoice();
+              if (v) utter.voice = v;
+              utter.lang = 'th-TH';
+              utter.rate = idx === 0 && chunks.length > 1 ? Math.min(1.12, rate + 0.03) : rate;
+              utter.pitch = pitch;
+              utter.volume = 0.94;
+              utter.onstart = () => { if (mySession === speechSessionId) setSpeaking(true); };
+              utter.onend = () => {
+                if (mySession !== speechSessionId) return;
+                if (idx + 1 < chunks.length) pendingTimeout = setTimeout(() => speakChunk(idx + 1), 170);
+                else setSpeaking(false);
+              };
+              utter.onerror = () => { if (mySession === speechSessionId) setSpeaking(false); };
+              window.speechSynthesis.speak(utter);
+            } catch (_) {
+              if (mySession === speechSessionId) setSpeaking(false);
+            }
+          };
+          pendingTimeout = setTimeout(() => speakChunk(0), delayMs);
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 3. PUNCHY UNIVERSITY & CLOSE-FRIEND DECKS (120 TRUTH + 72 DARE + 18 WILD)
+    //    Short, punchy, reads in < 3 seconds, hits close to uni-life & close friends!
+    // =========================================================================
+    const BASE_DECK = {
+      chill: {
+        truth: [
+          "ของไร้สาระที่สุดที่กดสั่งออนไลน์ตอนตี 2 คืออะไร?",
+          "ฉายาที่น่าอายที่สุดในชีวิตแกคืออะไร ใครเป็นคนตั้ง?",
+          "ถ้าทั้งวงติดเกาะร้าง ใครรอดคนสุดท้าย และใครงอแงคนแรก?",
+          "ข้ออ้างโดดเรียนหรือเบี้ยวนัดที่เนียนที่สุดที่แกเคยใช้?",
+          "เคยแกล้งบอกว่า 'แบตจะหมด' เพื่อหนีแชตหรือปาร์ตี้เมื่อไหร่?",
+          "เพลงคาราโอเกะลับๆ ที่ร้องคนเดียวเสียงดัง แต่ไม่กล้าร้องต่อหน้าเพื่อน?",
+          "ถ้าสลับร่างกับ {เพื่อน} ได้ 1 วัน สิ่งแรกที่จะทำคืออะไร?",
+          "เรื่องเปิ่นที่สุดที่เคยทำต่อหน้าคนที่แอบปลื้ม?",
+          "สถิติกดเลื่อนนาฬิกาปลุก (Snooze) เยอะสุดในเช้าเดียวคือกี่ครั้ง?",
+          "เคยสั่งอาหาร 2 ชุดเพื่อไม่ให้ไรเดอร์รู้ว่ากินคนเดียวไหม?",
+          "ใครในวงนี้ที่แกจะไม่ยอมให้ขับรถพาเที่ยวเด็ดขาด เพราะอะไร?",
+          "หนังหรือซีรีส์เรื่องไหนที่ทำแกร้องไห้หนัก ทั้งที่คนอื่นเฉยๆ?",
+          "นิสัยประหลาดเวลาอยู่หอ/อยู่ห้องคนเดียว ที่ไม่มีใครในวงเคยเห็น?",
+          "ของแพงที่สุดที่ซื้อมาใช้แค่ครั้งเดียวแล้ววางทิ้งไว้คืออะไร?",
+          "เคยทักคนผิดกลางมหาลัยหรือห้าง แล้วเอาตัวรอดยังไง?",
+          "ถ้าต้องเปิดร้านกับ {เพื่อน} จะเปิดร้านอะไร และจะเจ๊งเพราะใคร?",
+          "เรื่องโกหกตอนเด็กที่หลอกพ่อแม่แล้วรอดมาได้จนวันนี้?",
+          "สูตรของกินแปลกๆ ที่แกชอบกินคนเดียวแต่เพื่อนเห็นแล้วงง?",
+          "เคยมือลั่นกดไลก์รูปเก่าเมื่อ 3 ปีก่อนของคนที่แอบส่องไหม?",
+          "ถ้า {เพื่อน} เป็นสัตว์ 1 ตัว แกคิดว่ามันคือตัวอะไร?",
+          "เคยเผลอหลับในคลาสหรือที่สาธารณะที่น่าอายที่สุดคือตอนไหน?",
+          "ดาราหรือไอดอลคนแรกในชีวิตที่แกคลั่งรักหนักมาก?",
+          "เหตุผลงี่เง่าที่สุดที่เคยกดอัลฟอลโลว์หรือซ่อนสตอรี่ใครสักคน?",
+          "ถ้าให้ทั้งวงรีวิวฝีมือทำอาหารแกด้วยคำเดียว คิดว่าจะได้คำว่าอะไร?",
+          "เรื่องอะไรที่สัญญาว่าจะเริ่ม 'วันจันทร์หน้า' แต่ผ่านมาเป็นปีแล้วยังไม่เริ่ม?",
+          "เคยแกล้งไม่รู้จักเพื่อนตอนมันทำอะไรเปิ่นๆ ในที่สาธารณะไหม?",
+          "มาม่าสิ้นเดือนที่ช็อตที่สุดในชีวิต เหลือเงินติดบัญชีน้อยสุดกี่บาท?",
+          "ถ้าได้เป็นอธิการบดี 1 วัน กฎสุดกวนข้อแรกที่จะออกคืออะไร?",
+          "เรื่องเล็กๆ อะไรที่ทำให้แกหงุดหงิดง่ายสุด แล้วใครในวงชอบทำ?",
+          "ความสามารถพิเศษไร้ประโยชน์ที่สุดที่แกภูมิใจมากคืออะไร?"
+        ],
+        dare: [
+          "พากย์เสียงตัวอย่างหนังชีวิตตัวเอง 15 วิ เริ่มด้วย 'ในโลกที่...'",
+          "เปิดตะกร้า Shopee/Lazada ให้ดู 3 ชิ้นล่าสุด แล้วขายให้เพื่อนซื้อตาม!",
+          "ชมเพื่อนทางซ้ายและทางขวาคนละ 2 ข้อ แบบจริงจังห้ามหลุดขำ",
+          "ร้องท่อนฮุกเพลงอะไรก็ได้ด้วยเสียงเหมือนกำลังร้องไห้หนักมาก!",
+          "ทำหน้าตาที่น่าเกลียดที่สุดในชีวิตค้างไว้ 5 วิให้ทั้งวงดู",
+          "ให้เพื่อนคิดท่าโพสสุดปัง แล้วโพสค้างไว้ 10 วิเหมือนถ่ายปกนิตยสาร",
+          "พูดภาษาต่างดาว 15 วิ แล้วให้ทั้งวงช่วยกันแปล",
+          "โชว์ประวัติค้นหา 3 อันดับล่าสุดใน YouTube หรือ TikTok!",
+          "เดินแบบรอบวง 1 รอบ พร้อมทำหน้ามั่นใจระดับ 100%",
+          "เลียนแบบท่าทางหรือคำติดปากของ {เพื่อน} จนกว่าวงจะทายถูก",
+          "กล่าวสุนทรพจน์รับรางวัล 'เพื่อนจอมสายแห่งปี' ขอบคุณทุกคนในวง",
+          "ห้ามพูดคำว่า 'ครับ/ค่ะ/เออ/ใช่' จนกว่าจะวนกลับมาตาแกอีกที!",
+          "เช็กแบตมือถือตอนนี้! ต่ำกว่า 50% กระโดดตบ 10 ที เกิน 50% สั่ง {เพื่อน} ทำแทน!",
+          "หยิบของใกล้ตัว 1 ชิ้น แล้วไลฟ์สดขายของแบบแม่ค้า 15 วิ",
+          "คิดท่าเต้น 10 วิ แล้วชวน {เพื่อน} เต้นพร้อมกันให้ได้!",
+          "โชว์รูปล่าสุดในอัลบั้มมือถือ (ไม่ใช่แคปจอ) แล้วเล่าเบื้องหลัง",
+          "เล่าเรื่องอะไรก็ได้ 15 วิ ห้ามกะพริบตาแม้แต่ครั้งเดียว!",
+          "หัวเราะแบบตัวร้ายละครดังๆ 5 วิ แล้วตัดเป็นหน้านิ่งทันที",
+          "กล่าวคำไว้อาลัยสุดซึ้ง 10 วิ ให้กับขนมหรือแก้วน้ำตรงหน้า",
+          "ทำเสียงเอฟเฟกต์ทุกครั้งที่ขยับมือ จนกว่าจะจบตาคนถัดไป!"
+        ]
+      },
+      juicy: {
+        truth: [
+          "First Impression แรกสุดที่แกคิดกับ {เพื่อน} คืออะไร เอาตรงๆ!",
+          "เคยแอบหวั่นไหวกับเพื่อนสักคน (ในวงหรือนอกวง) บ้างไหม?",
+          "เรื่องอะไรของแกที่ที่บ้านไม่รู้ แต่แก๊งเพื่อนนี้รู้หมด?",
+          "ถ้ามีเรื่องฉุกเฉินตอนตี 2 จะโทรหาใครในวงคนแรก และใครคนสุดท้าย?",
+          "มุกจีบที่แป้กที่สุดที่แกเคยส่งไปจีบใครสักคนคือคำว่าอะไร?",
+          "แอบส่องโซเชียลแฟนเก่า หรือแฟนใหม่ของแฟนเก่าล่าสุดเมื่อไหร่?",
+          "ความลับตอนเรียนหรือทำงานกลุ่มที่แกเนียนรอดมาได้คือเรื่องอะไร?",
+          "เคยโกหกเพื่อนในวงนี้เรื่องอะไรที่ใหญ่สุด แล้วยังไม่เคยสารภาพ?",
+          "ใครในวงนี้ 'เลือกแฟนแย่สุด' หรือ 'คลั่งรักจนเพื่อนเหนื่อยสุด'?",
+          "เดตที่พังหรืออึดอัดที่สุดในชีวิตแกเป็นยังไง เล่าสั้นๆ!",
+          "เคยอ่านแชตกลุ่มแล้วเงียบ แต่แอบไปเมาท์ต่อในแชตส่วนตัวกับอีกคนไหม?",
+          "ในวงนี้ ใครเก็บความลับเก่งสุด และใครปากโป้งสุด?",
+          "เคยแอบอ่านแชตหรือมองหน้าจอมือถือคนอื่นไหม เห็นอะไรมา!",
+          "ถ้าลบความทรงจำได้ 1 เหตุการณ์ อยากลบเรื่องไหนทิ้งมากที่สุด?",
+          "นิสัยหนึ่งอย่างของ {เพื่อน} ที่แอบรำคาญนิดๆ แต่ก็ยังรักมันอยู่?",
+          "เคยกลับไปคุยหรือคบกับแฟนเก่าไหม รอบสองจบลงยังไง?",
+          "เคย Ghost (หายเงียบดื้อๆ) ใส่ใคร หรือโดนใคร Ghost หนักที่สุด?",
+          "เคยส่งข้อความนินทาผิดแชต หรือเกือบส่งเข้าแชตเจ้าตัวไหม?",
+          "ถ้ายืมเงินใครในวง 10,000 บาท ใครโอนไวสุด และใครทวงโหดสุด?",
+          "มีแอคหลุมไว้แอบส่องใครเป็นพิเศษไหม สารภาพมา!",
+          "เคยแกล้งทำเป็นไม่เห็นคนรู้จักในห้างเพราะขี้เกียจทักไหม?",
+          "เรื่องที่เถียงกับคนอื่นแบบเด็กที่สุดตั้งแต่เข้ามหาลัย/โตมา?",
+          "ใครในวงนี้ 'รวยเงียบ' สุด และใคร 'ช็อตสิ้นเดือน' บ่อยสุด?",
+          "เคยได้ของขวัญที่ไม่ชอบเลย แต่ต้องแกล้งดีใจสุดๆ ไหม?",
+          "เรื่องตอนไปเที่ยวกับแก๊งเพื่อนที่ห้ามหลุดไปถึงหูพ่อแม่เด็ดขาด?",
+          "คิดยังไงจริงๆ กับแฟนใหม่ของแฟนเก่าแก?",
+          "เคยแอบเช็กราคาของที่เพื่อนซื้อ หรือของขวัญที่คนอื่นให้ไหม?",
+          "ถ้า {เพื่อน} ไปออกรายการหาคู่ แกจะอวยอะไร และแอบเตือนอีกฝ่ายเรื่องอะไร?",
+          "เคยโดนเพื่อนจับคู่ให้แล้วพังไม่เป็นท่าไหม เล่าเลย!",
+          "ข้อความประชดที่แรงสุดที่เคยพิมพ์ (หรือพิมพ์แล้วลบไม่กล้าส่ง)?",
+          "เคยแอบปลื้มแฟนหรือคนคุยของคนรู้จักบ้างไหม?",
+          "เรื่องแหกกฎหรือเสี่ยงที่สุดที่เคยทำในชีวิตมหาลัยคืออะไร?",
+          "ใครคือคนที่แกรู้จักแล้วผิดหวังที่สุดจากที่คาดหวังไว้ตอนแรก?",
+          "ถ้ามือถือแกปลดล็อกวางกลางวง 1 นาที แอปไหนที่ห้ามเพื่อนเปิดเด็ดขาด?",
+          "เรื่องอะไรในปีที่ผ่านมาที่แกเสียดายสุดที่ไม่ได้ทำ (หรือไม่น่าทำเลย)?"
+        ],
+        dare: [
+          "เปิดแชตล่าสุดที่คุยกับเพื่อน (นอกวงนี้) แล้วอ่าน 2 ประโยคสุดท้าย!",
+          "ให้ทั้งวงตั้งชื่อเล่นให้แกใหม่ในกลุ่มแชตของแก๊ง 24 ชั่วโมง",
+          "ส่งแชตหาเพื่อนที่ไม่ได้อยู่นี่ว่า 'เฮ้ย มีเรื่องสารภาพ...' แล้วรออ่านคำตอบ!",
+          "โชว์เซลฟี่ที่ถ่ายไว้แต่ไม่เคยกล้าโพสต์ 1 รูปให้ทั้งวงดู",
+          "ให้ {เพื่อน} เลือกเพลง 1 เพลง แล้วลิปซิงก์อินเนอร์จัดเต็ม 15 วิ",
+          "เปิดดูแท็บในเบราว์เซอร์มือถือ แล้วสารภาพว่าแท็บเก่าสุดคือเรื่องอะไร",
+          "ส่งข้อความเสียงไปบอกเพื่อนอีกคนว่า 'คิดถึงนะ รักแกมาก' แบบซึ้งสุดๆ",
+          "ทุกคนในวงถามคำถาม 'ใช่/ไม่ใช่' คนละ 1 ข้อ ตอบตรงๆ ห้ามเลี่ยง!",
+          "เปิดแอป Notes อ่านหัวข้อโน้ตล่าสุด 3 อัน (ข้ามรหัสผ่านได้)",
+          "ทำเสียงอ้อนสุดชีวิตขอน้ำ/ขนมจาก {เพื่อน} จนกว่ามันจะขำ",
+          "ให้วงเลือกรูปแกคืนนี้ (แบบน่ารักๆ) ตั้งโปรไฟล์แชตถึงพรุ่งนี้เช้า",
+          "โชว์ 3 สถานที่ล่าสุดที่ค้นใน Google Maps แล้วเล่าว่าไปทำอะไร",
+          "แสดงฉากทะเลาะกับแฟนเก่า โดยเล่นเองทั้ง 2 บท 15 วิ!",
+          "เปิดหน้า Screen Time มือถือโชว์ว่าสัปดาห์นี้แกติดแอปไหนหนักสุด!",
+          "บอกข้อเสียตัวเอง 2 ข้อ และข้อดีสุดๆ 2 ข้อ แบบห้ามถ่อมตัว",
+          "ให้เพื่อนคิด 1 ประโยคกวนๆ แล้วโพสต์ลงโน้ต IG 1 ชั่วโมง",
+          "โชว์ 5 อีโมจิที่ใช้บ่อยสุด แล้วแต่งเรื่องสั้นจาก 5 ตัวนั้น",
+          "เปิดประวัติสั่งอาหาร/Grab 3 รอบล่าสุด แล้วเล่าเบื้องหลังมื้อนั้น",
+          "ให้ {เพื่อน} พิมพ์ข้อความกวนๆ (แบบไม่เสียหาย) ลงแชตกลุ่มแทนแก 1 ข้อความ",
+          "เปิดรูปที่เก่าที่สุดในมือถือ แล้วให้เพื่อนช่วยตั้งแคปชันสุดฮา",
+          "อ่านประวัติค้นหาใน IG หรือ TikTok 3 อันล่าสุดให้ทั้งวงฟัง!",
+          "โชว์หน้าจอโฮมมือถือ ให้เพื่อนทายว่าแอปไหนแกซ่อนไว้ลึกสุด"
+        ]
+      },
+      deep: {
+        truth: [
+          "เรื่องอะไรของ {เพื่อน} ที่แกประทับใจมาก แต่ไม่เคยชมมันตรงๆ?",
+          "โมเมนต์ไหนที่ทำให้รู้สึกว่า 'โชคดีจังที่มีแก๊งเพื่อนกลุ่มนี้'?",
+          "นิสัยอะไรของตัวเองที่แก้ยากมาก อยากให้เพื่อนช่วยเตือนเวลาเผลอทำ?",
+          "ในวงนี้ ใครดูภายนอกเข้มแข็ง แต่แกคิดว่าจริงๆ ใจบางที่สุด?",
+          "ช่วงไหนในปีที่ผ่านมาที่แกเหนื่อยหรือท้อสุด แล้วผ่านมาได้ยังไง?",
+          "ถ้าย้อนเวลาไปบอกตัวเองเมื่อ 3 ปีก่อนได้ 1 ประโยค จะบอกว่าอะไร?",
+          "เรื่องอะไรที่คนมักเข้าใจแกผิดตั้งแต่แรกเห็น ทั้งที่จริงๆ ไม่ใช่เลย?",
+          "ในแก๊งนี้ ใคร 'เปลี่ยนไปมากที่สุด' ตั้งแต่วันแรกที่รู้จักกัน?",
+          "ถ้าให้เตือนเรื่องความรักกับ {เพื่อน} 1 ข้อ แกจะเตือนมันว่าอะไร?",
+          "ความฝันลับๆ ในชีวิตของแก ที่ยังไม่เคยเล่าให้วงนี้ฟังคืออะไร?",
+          "เคยแอบนอยด์เพื่อนในวงเรื่องเล็กๆ แต่เก็บไว้คนเดียวจนหายเองไหม?",
+          "แกคิดว่าตัวเองเป็นสาย 'ปลอบใจเก่ง' หรือ 'ด่าเรียกสติเก่ง'?",
+          "อีก 10 ปีข้างหน้า แกคิดว่าชีวิตของ {เพื่อน} จะเป็นยังไง?",
+          "อะไรคือสิ่งที่ฮีลใจแกได้ไวที่สุดในวันที่แย่สุดๆ?",
+          "ในวงนี้ ใครที่แกไว้ใจให้ฝากสัตว์เลี้ยงหรือห้องหอไว้มากที่สุด 1 อาทิตย์?",
+          "บทเรียนชีวิตที่แพงที่สุด (ทั้งเงินหรือใจ) ที่แกเคยเจอ?",
+          "ถ้าต้องมอบรางวัล 'เพื่อนที่พึ่งพาได้ที่สุดในวง' คืนนี้ยกให้ใคร?",
+          "เรื่องอะไรที่อยากทำกับแก๊งนี้ให้ได้สักครั้งก่อนเรียนจบ/แยกย้าย?",
+          "คำพูดไหนของเพื่อนที่แกจำฝังใจและให้กำลังใจมาจนวันนี้?",
+          "ในอีก 1 ปีข้างหน้า เรื่องอะไรในชีวิตแกที่น่าจะเปลี่ยนไปมากสุด?",
+          "ถ้าต้องไปอยู่ต่างประเทศคนเดียว 1 ปี จะคิดถึงอะไรในแก๊งนี้ที่สุด?",
+          "อะไรคือเส้นแบ่งในมิตรภาพ ที่ถ้าใครทำแกจะตัดใจทันที?",
+          "แกชอบเวอร์ชันตัวเองตอนอายุเท่าไหร่มากที่สุด เพราะอะไร?",
+          "เคยรู้สึกผิดกับเพื่อนคนไหนในวงแล้วไม่เคยได้พูดขอโทษไหม?",
+          "มีคำขอบคุณหรือคำขอโทษอะไรที่อยากบอก {เพื่อน} คืนนี้ไหม พูดเลย!"
+        ],
+        dare: [
+          "มองตา {เพื่อน} แล้วชมมันจากใจจริง 3 ข้อ ห้ามพูดเล่น ห้ามหลุดขำ!",
+          "กอดเพื่อนทางซ้ายและขวาคนละ 5 วิ พร้อมบอกว่า 'ขอบคุณที่เป็นเพื่อนกันนะ'",
+          "ให้ทุกคนพูด 1 คำที่อธิบายตัวแก แล้วแกกล่าวขอบคุณแบบนางงาม",
+          "ถ่ายเซลฟี่รวมทั้งวงตอนนี้ด้วยท่าที่บ้าที่สุด เก็บไว้ดูกันเอง!",
+          "ทายใจ {เพื่อน} 3 ข้อ (สีชอบ / เมนูโปรด / สิ่งที่กลัว) ทายถูกไม่ถึง 2 ข้อทำมินิฮาร์ทให้มัน!",
+          "ผลัดกันชมคนทางขวาไล่รอบวงจนครบ คนละ 1 ประโยค ห้ามซ้ำกัน!",
+          "เล่าความทรงจำที่ฮาที่สุดที่เคยเกิดกับแก๊งนี้ 1 เรื่อง",
+          "ให้ {เพื่อน} บอก 1 เรื่องที่อยากให้แกพัฒนา แล้วรับปากพร้อมวันทยหัตถ์!",
+          "เลือก 1 เพลงที่เป็น 'เพลงประจำแก๊ง' แล้วฮัมให้ทุกคนร้องตาม 10 วิ",
+          "จับมือทั้งวงแล้วตะโกนคำขวัญประจำแก๊งพร้อมกัน 1-2-3!"
+        ]
+      },
+      spicy: {
+        truth: [
+          "ถ้าต้องเลือกเดตกับเพื่อนคนหนึ่งในวงนี้ 1 วันเต็ม จะเลือกใคร เพราะอะไร?",
+          "เคยกุ๊กกิ๊กหรือจูบกับคนที่คาดไม่ถึงที่สุดคือใคร (บอกแค่สถานะก็พอ)?",
+          "สเปกในฝันที่แท้จริงของแก มีข้อไหนแปลกๆ ที่เพื่อนยังไม่รู้ไหม?",
+          "เคยลงสตอรี่ IG หรือเปลี่ยนเพลงโปรไฟล์เพื่อ 'อ่อย' คนแค่คนเดียวไหม?",
+          "Green Flag ที่ทำให้ใจละลายทันที vs Red Flag ที่เจอปุ๊บวิ่งหนีปั๊บ?",
+          "เคยเกือบโดนจับได้ตอนกำลังแอบทำอะไรลับๆ ที่น่าอายสุดคือตอนไหน?",
+          "ในวงนี้ ใครเจ้าชู้เงียบที่สุด และใครดูใสๆ แต่จริงๆ ร้ายลึกสุด?",
+          "เรื่องคลั่งรักที่สุดที่แกเคยลงทุนทำให้ใครสักคนคืออะไร?",
+          "เคยมีเดต 2 คนในวันเดียว หรือคุยซ้อนมากสุดกี่คนพร้อมกัน?",
+          "ถ้าแฟนเก่าคนล่าสุดทักมาคืนนี้ว่า 'คิดถึง' แกจะพิมพ์ตอบกลับว่าอะไร?",
+          "คำชมที่ทำเอาแกเขินจนไปไม่เป็นที่สุดในชีวิตคือคำว่าอะไร?",
+          "สิ่งสุดท้ายที่เสิร์ช Google เรื่องความรักที่ไม่อยากให้ใครเห็น?",
+          "เคยเผลอเรียกชื่อผิดตอนอยู่กับคนคุยหรือแฟนไหม แล้วรอดมายังไง!",
+          "ถ้าคืนนี้ทุกคนลืมหมด แกอยากสารภาพอะไรกับใครในวงนี้ไหม?",
+          "ในวงนี้ ใครจะ 'แต่งงานคนแรก' และใครจะ 'โสดแซ่บยันแก่'?",
+          "เคยทนคบต่อทั้งที่รู้ว่าไปไม่รอด นานสุดกี่เดือน เพราะอะไร?",
+          "ประโยคเปิดแชตเวลาทักไปจีบใครที่แกใช้บ่อยสุดคือคำว่าอะไร?",
+          "เคยไปเดตกับใครเพราะแค่อยากกินของอร่อยฟรี หรือแก้เบื่อไหม?",
+          "แฟนเก่าหรือคนคุยคนไหนที่แกไม่อยากบังเอิญเจอคืนนี้มากสุด?",
+          "เคยโดนจับได้คาหนังคาเขาว่ากำลังแอบมองใครอยู่ไหม?",
+          "ให้คะแนนความ 'ขี้หึง' ของตัวเองเต็ม 10 ได้เท่าไหร่ พร้อมเหตุผล!",
+          "เรื่องอะไรในเดตแรกที่ทำเอาแกอยากชิ่งกลับห้องทันที?",
+          "เคยแกล้งดองแชตเพื่อเล่นตัวไหม สถิติเคยดองนานสุดกี่ชั่วโมง?",
+          "ถ้าแกกับ {เพื่อน} ชอบคนเดียวกันจริงๆ จะยอมถอยหรือเปิดศึกชิง?",
+          "คืนปาร์ตี้ที่หลุดโลกที่สุดในชีวิตแก เกิดอะไรขึ้นบ้าง?",
+          "เคยแต่งเรื่องโม้ตอนเดตแรกเพื่อให้ดูเท่ไหม โม้ว่าอะไร!",
+          "ให้คะแนนความ 'ฮอต' ของตัวเองตอนแต่งตัวจัดเต็ม เต็ม 10 ให้เท่าไหร่?",
+          "เคยมีใครมาสารภาพรักแล้วแกช็อกสุดๆ ไหม เพราะอะไร?",
+          "อาการตอนคลั่งรักของแกที่เพื่อนเห็นแล้วต้องเบ้ปากคืออะไร?",
+          "ระหว่าง 'กลับไปคบแฟนเก่าคนที่ดีสุด' กับ 'เริ่มใหม่กับคนแปลกหน้า' เลือกอันไหน?"
+        ],
+        dare: [
+          "สบตากับ {เพื่อน} นิ่งๆ ห้ามหลบ ห้ามยิ้ม 20 วิ ใครหลุดขำก่อนแพ้!",
+          "พูดมุกจีบเสี่ยวๆ ใส่ {เพื่อน} ด้วยเสียงนุ่มทุ้มเหมือนพระเอก/นางเอกซีรีส์",
+          "ทั้งวงโหวตหา 'ตัวจี๊ดประจำวง' แล้วแกต้องทำท่าเคารพพร้อมชมเขา 3 ประโยค",
+          "ส่งสายตาที่คิดว่าเซ็กซี่สุด ไล่ทีละคนให้ครบทั้งวง ห้ามหลุดขำ!",
+          "จำลอง Speed Date กับเพื่อน 2 คน คนละ 15 วิ แล้วประกาศว่าใครได้ไปต่อ!",
+          "บรรยาย {เพื่อน} ให้เหมือนตัวละครในนิยายรักสุดเร่าร้อน 15 วิ",
+          "เปิดเพลงแดนซ์ แล้วออกสเต็ปยั่วๆ บดๆ กับเก้าอี้ว่าง 15 วิ!",
+          "พูดว่า 'ถ้าพรุ่งนี้โลกแตก อยากบอกเธอว่า...' ให้ {เพื่อน} ฟังแบบจริงจัง",
+          "ให้ {เพื่อน} หยอดมุกจีบใส่แก 1 มุก แล้วตอบกลับให้เขินกว่าเดิม!",
+          "เลือกรูปตัวเอง 1 รูปที่คิดว่า 'ลงแอปหาคู่แล้วคนปัดขวาแน่' ให้วงให้คะแนนเต็ม 10",
+          "กระซิบความลับเล็กๆ ให้คนข้างๆ ฟัง แล้วให้มันทำหน้าช็อกที่สุด!",
+          "จับมือเพื่อนข้างขวาไว้จนกว่าจะจบตาคนถัดไป ห้ามปล่อยเด็ดขาด!",
+          "พากย์ฉากสารภาพรักสุดดราม่า โดยใช้ชื่อของ {เพื่อน} เป็นตัวเอก",
+          "ให้เพื่อนในวงคิดคำถาม 'จริง' สุดแซ่บ 1 ข้อ ตอบเลยห้ามใช้โจ๊กเกอร์!",
+          "ลองอ้อนแฟนสดๆ ให้ทั้งวงฟัง 10 วิ แบบเต็มอินเนอร์!",
+          "ให้คนทางซ้ายคิด 1 ท่าโพสสุดเซ็กซี่ แล้วทำค้างไว้ 5 วิ",
+          "ทำหน้า 'งอนแฟนหนักมาก' สลับกับ 'อ้อนขอคืนดี' ภายใน 10 วิ",
+          "พูดว่า 'ก็คนมันน่ารักอ่ะ ช่วยไม่ได้' ด้วย 3 เสียง: อ้อน, ดุ, เซ็กซี่!",
+          "ให้ {เพื่อน} เลือกว่าแกต้อง 'เต้น 10 วิ' หรือ 'ตอบคำถามแซ่บจากมัน 1 ข้อ'!",
+          "กระซิบชม {เพื่อน} ข้างหู 1 ประโยคให้มันเขินจนยิ้มให้ได้!"
+        ]
+      },
+      wild: [
+        { title: "⚡ ดับเบิลท้า", text: "เป่ายิ้งฉุบกับ {เพื่อน} 1 ครั้ง! คนแพ้รับคำท้าจากคนชนะทันที คนชนะได้ +1 แต้มฟรี", note: "คำท้าต้องทำได้จริงในวงและไม่เกิน 30 วิ" },
+        { title: "🔄 โยนคืน!", text: "รอดตัว! โยนตานี้ให้คนทางซ้ายรับแทน แล้วแกตั้งคำถาม 'จริง' ให้มันตอบ 1 ข้อ!", note: "ห้ามปฏิเสธ ยกเว้นใช้โจ๊กเกอร์" },
+        { title: "👥 ชี้พร้อมกัน!", text: "นับ 1-2-3 ชี้พร้อมกัน! 'ใครมีโอกาสเมาแล้วทักแฟนเก่าสุด?' คนโดนชี้เยอะสุดเล่าเรื่องรักเปิ่นๆ 1 เรื่อง!", note: "เล่าจบกดผ่านได้เลย" },
+        { title: "👥 ชี้พร้อมกัน!", text: "นับ 1-2-3 ชี้พร้อมกัน! 'ใครเก็บความลับไม่อยู่ที่สุด?' คนโดนชี้เยอะสุดตอบคำถามจากคนจั่ว 1 ข้อ!", note: "ห้ามโกรธกันนะเพื่อนรัก" },
+        { title: "👥 ชี้พร้อมกัน!", text: "นับ 1-2-3 ชี้พร้อมกัน! 'ใครสายเปย์คลั่งรักที่สุด?' คนโดนชี้เยอะสุดสารภาพเรื่องคลั่งรัก 1 เรื่อง!", note: "ทั้งวงช่วยกันตัดสิน" },
+        { title: "🎁 แจกโจ๊กเกอร์!", text: "ดวงดี! รับโจ๊กเกอร์ฟรี +1 ใบ แค่เล่ามุกตลกหรือมุกแป้กให้เพื่อนฟัง 1 เรื่อง!", note: "ระบบบวกโจ๊กเกอร์ให้เมื่อกดผ่าน", bonusJoker: true },
+        { title: "🎯 เลือกเหยื่อ", text: "แกไม่ต้องทำอะไร! เลือกเพื่อน 1 คนในวงมารับคำท้าสดที่ทุกคนโหวตให้ทำใน 30 วิ", note: "เลือกเหยื่อได้เลย" },
+        { title: "⏱️ 5 วิตอบด่วน!", text: "บอก 3 อย่างที่ขาดไม่ได้เวลาไปเที่ยวค้างคืน ภายใน 5 วินาที!", note: "ให้เพื่อนช่วยนับ 5-4-3-2-1" },
+        { title: "⏱️ 5 วิตอบด่วน!", text: "บอก 3 ข้อดีของ {เพื่อน} ภายใน 5 วินาที! ห้ามซ้ำ ห้ามคิดนาน!", note: "เริ่มนับ 5-4-3-2-1!" },
+        { title: "🤝 จับคู่สารภาพ", text: "จับคู่กับ {เพื่อน} ผลัดกันบอก 1 เรื่องที่เคยเข้าใจผิดเกี่ยวกับอีกฝ่ายตอนรู้จักกันแรกๆ", note: "เปิดอกคุยกันขำๆ" },
+        { title: "📱 เช็กแบตทั้งวง", text: "เปิดดู % แบตทุกคนตอนนี้! ใครแบตน้อยสุดต้องเต้น 10 วิ หรือตอบคำถามจากคนแบตเยอะสุด 1 ข้อ!", note: "วัดความขยันชาร์จแบต" },
+        { title: "👑 ราชา 1 รอบ", text: "ตั้งกฎ 1 ข้อ (เช่น ห้ามพูดคำว่า 'ไม่' หรือลงท้ายว่า 'ค้าบ') จนกว่าจะวนมาตาแกอีกที!", note: "ใครเผลอผิดกฎกด 🔔 จับโป๊ะเลย" },
+        { title: "🕵️ จริง 2 มั่ว 1", text: "เล่าเรื่องตัวเอง 3 ข้อ (จริง 2 + โกหก 1) ให้ทั้งวงทายว่าข้อไหนโกหก!", note: "หลอกเพื่อนสำเร็จได้ +1 แต้ม" },
+        { title: "🎤 ยิงรัว 3 ข้อ!", text: "ให้เพื่อนยิงคำถามสั้นๆ ใส่แก 3 ข้อรวด ตอบข้อละไม่เกิน 3 วิ ห้ามคิดนาน!", note: "ตอบตามสัญชาตญาณ!" },
+        { title: "🙋 ฉันไม่เคย...", text: "พูดประโยค 'ฉันไม่เคย...' 1 เรื่อง ใครในวงที่เคยต้องยกมือแล้วเล่าสั้นๆ 1 ประโยค!", note: "ยิ่งเจาะจงยิ่งฮา" },
+        { title: "🔀 สลับที่นั่ง!", text: "สั่งเพื่อน 2 คนสลับที่นั่งกันเดี๋ยวนี้ แล้วให้คนที่ย้ายที่ตอบคำถาม 'จริง' จากแก 1 ข้อ!", note: "เปลี่ยนบรรยากาศวง" },
+        { title: "⚡ เอาคืนฟรี!", text: "แกได้สิทธิ์ตั้งคำถาม 'จริง' อะไรก็ได้ 1 ข้อถาม {เพื่อน} ทันที ห้ามปฏิเสธ!", note: "โอกาสเอาคืนมาแล้ว" },
+        { title: "🎁 แจกโจ๊กเกอร์!", text: "โชคดีคูณสอง! แจกโจ๊กเกอร์ +1 ใบ แค่ทำมินิฮาร์ทส่งให้เพื่อนครบทุกคนในวง!", note: "ระบบเพิ่มให้เมื่อกดผ่าน", bonusJoker: true }
+      ],
+      penalties: [
+        "จิบเครื่องดื่ม 1 อึก (หรือดื่มน้ำเปล่า 3 อึกใหญ่สำหรับสายไม่ดื่ม!)",
+        "สควอช 5 ครั้ง พร้อมตะโกนว่า 'รอบหน้าไม่เบี้ยวแล้วจ้า!'",
+        "ให้เพื่อนทางขวาถามคำถามเบาๆ 1 ข้อ แล้วตอบตามจริง",
+        "ชมตัวเองดังๆ 3 ข้อ ด้วยหน้ามั่นใจสุดขีด ห้ามหลุดขำ",
+        "ทำท่าไก่กระพือปีกพร้อมร้อง 'เอ้กอี้เอ้กเอ้ก' 1 รอบ",
+        "เป็นเด็กเสิร์ฟประจำวง (รินน้ำ/หยิบขนม) จนจบอีก 1 รอบ",
+        "ยิ้มกว้างโชว์ฟันค้างไว้ จนกว่าคนถัดไปจะจั่วไพ่เสร็จ!",
+        "พูดด้วยเสียงน่ารักที่สุดว่า 'ขอโทษนะทุกคน เค้าใจไม่ถึงเองง่ะ'",
+        "ห้ามแตะมือถือตัวเองจนกว่าจะวนกลับมาถึงตาแกอีกรอบ!",
+        "รับ 1 แต้มโทษ — ใครแต้มโทษเยอะสุดตอนจบ เลี้ยงน้ำ/ขนมรอบหน้า!",
+        "ให้เพื่อนถ่ายรูปแกทำหน้าเหวอเก็บไว้ดูกันเองในวง 1 รูป",
+        "ลงท้ายทุกประโยคว่า 'เมี้ยว~' จนกว่าจะวนกลับมาตาแกอีกครั้ง!",
+        "ไหว้ขอบคุณเพื่อนซ้ายขวาแบบนางงาม พร้อมกล่าว 'ขอบคุณสำหรับคำแนะนำค่ะ/ครับ'",
+        "กระโดดตบ 8 ที พร้อมนับเลขเป็นภาษาอังกฤษเสียงดังฟังชัด!",
+        "ให้ {เพื่อน} จัดท่านั่งแปลกๆ ให้แกนั่งค้างไว้จนจบตาคนถัดไป",
+        "ร้องเพลงช้าง 1 จบด้วยอารมณ์เพลงอกหักสุดเศร้า!",
+        "ยอมให้ทั้งวงเรียกชื่อแกเป็น 'น้องน้อย' ไปอีก 2 รอบเต็ม!",
+        "เล่าเรื่องเปิ่นๆ สั้นๆ 1 ประโยคเป็นการไถ่โทษก่อนส่งตา!"
+      ]
+    };
+
+    const LEVEL_META = {
+      chill:  { label: "😂 อุ่นเครื่อง", color: "#10b981" },
+      juicy:  { label: "🕵️ ล้วงลับ",     color: "#f59e0b" },
+      deep:   { label: "💭 เผาเพื่อนซี้", color: "#0284c7" },
+      spicy:  { label: "🌶️ แซ่บวัดใจ",   color: "#ef4444" },
+      custom: { label: "✍️ ไพ่ของแก๊ง", color: "#0d9488" },
+      wild:   { label: "⚡ ไพ่พิเศษ",    color: "#d97706" },
+      penalty:{ label: "😈 บทลงโทษ",     color: "#e11d48" }
+    };
+
+    const AVATAR_COLORS = ['#0f766e', '#c2410c', '#0284c7', '#b45309', '#be123c', '#15803d', '#0369a1'];
+
+    // =========================================================================
+    // 4. STATE
+    // =========================================================================
+    const state = {
+      players: [],
+      quickMode: false,
+      quickStats: { score: 0, truths: 0, dares: 0, penalties: 0, jokers: 3, truthStreak: 0, braveStreak: 0 },
+      selectedLevels: new Set(['chill', 'juicy', 'deep']),
+      includeWild: true,
+      noRepeatTruth: true,
+      customCards: [],
+
+      currentPlayerIndex: 0,
+      turnNumber: 1,
+      decks: { truth: [], dare: [], wild: [] },
+      currentCard: null,
+      inPenaltyMode: false,
+      cardFlipped: false,
+      timerInterval: null,
+      timerSeconds: 30,
+      cardDrawCount: 0,
+      activeMenuTab: 'voice'
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const screens = { setup: $('screen-setup'), game: $('screen-game'), summary: $('screen-summary') };
+
+    // =========================================================================
+    // 5. HELPERS
+    // =========================================================================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.style.opacity = '1';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 2000);
+    }
+
+    function launchConfetti() {
+      const colors = ['#0d9488', '#ea580c', '#f59e0b', '#16a34a', '#e11d48', '#38bdf8'];
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight * 0.46;
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35;
+        const dist = 65 + Math.random() * 130;
+        el.style.left = `${cx}px`;
+        el.style.top = `${cy}px`;
+        el.style.backgroundColor = colors[i % colors.length];
+        el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--ty', `${Math.sin(angle) * dist - 40}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 520}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 900);
+      }
+    }
+
+    function popFloatingEmoji(emoji, originEl) {
+      const rect = originEl.getBoundingClientRect();
+      const el = document.createElement('div');
+      el.className = 'float-emoji';
+      el.textContent = emoji;
+      el.style.left = `${rect.left + rect.width / 2 - 13}px`;
+      el.style.top = `${rect.top - 10}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 900);
+    }
+
+    function showScreen(name) {
+      VoiceReader.stop();
+      stopTimer();
+      Object.entries(screens).forEach(([k, el]) => el.classList.toggle('hidden', k !== name));
+      $('midgame-deck-box').classList.toggle('hidden', name !== 'game');
+    }
+
+    function getActiveActor() {
+      return state.quickMode
+        ? { name: 'รอบนี้', ...state.quickStats }
+        : state.players[state.currentPlayerIndex];
+    }
+
+    function personalizeText(rawText) {
+      if (!rawText.includes('{เพื่อน}')) return rawText;
+      if (!state.quickMode && state.players.length >= 2) {
+        const others = state.players.filter((_, idx) => idx !== state.currentPlayerIndex);
+        const pick = others[Math.floor(Math.random() * others.length)];
+        return rawText.replaceAll('{เพื่อน}', `"${pick.name}"`);
+      }
+      return rawText.replaceAll('{เพื่อน}', 'เพื่อนตรงข้าม');
+    }
+
+    VoiceReader.setStateListener((isSpeaking) => {
+      const icon = $('read-aloud-icon');
+      const label = $('read-aloud-label');
+      if (!icon || !label) return;
+      if (isSpeaking) {
+        icon.innerHTML = `<span class="inline-flex items-end gap-0.5 h-3"><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span></span>`;
+        label.textContent = 'กำลังอ่าน';
+      } else {
+        icon.textContent = '🗣️';
+        label.textContent = 'ฟังซ้ำ';
+      }
+    });
+
+    function buildCardSpeechText(card, actorName) {
+      if (card.type === 'penalty') return `บทลงโทษ! ${card.text}`;
+      const intros = state.quickMode
+        ? ['รอบนี้ได้', 'มาเลย ได้']
+        : [`ตาของ${actorName}นะ! ได้`, `ถึงคิว${actorName}แล้ว! ได้`, `เอาล่ะ ${actorName} ได้`];
+      const prefix = intros[Math.floor(Math.random() * intros.length)];
+      let typeWord = 'ไพ่ถาม!';
+      if (card.type === 'dare') typeWord = 'ไพ่ท้า!';
+      else if (card.type === 'wild') typeWord = `ไพ่พิเศษ ${card.title || ''}!`;
+      return `${prefix}${typeWord} ${card.text}`;
+    }
+
+    // =========================================================================
+    // 6. LOBBY RENDERING
+    // =========================================================================
+    function renderSetupPlayers() {
+      const container = $('player-chips');
+      const count = state.players.length;
+      $('player-count-badge').textContent = count > 0 ? `${count} คน` : '';
+      $('btn-clear-players').classList.toggle('hidden', count === 0);
+
+      if (count === 0) {
+        container.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">ยังไม่ใส่ชื่อ — กดเริ่มเพื่อเล่นด่วนได้เลย</span>`;
+        $('setup-hint').textContent = 'ไม่ใส่ชื่อก็เล่นแบบจั่วด่วนได้ทันที';
+      } else {
+        container.innerHTML = state.players.map((p, idx) => `
+          <span class="inline-flex items-center gap-1.5 pl-3 pr-2 py-1 rounded-full text-xs font-bold border border-[var(--border)] bg-[var(--card)] anim-enter">
+            <span>${escapeHtml(p.name)}</span>
+            <button type="button" data-remove-player="${idx}"
+                    class="w-4 h-4 rounded-full hover:bg-red-500/20 text-[var(--muted-foreground)] hover:text-red-500 flex items-center justify-center cursor-pointer">×</button>
+          </span>
+        `).join('');
+        $('setup-hint').textContent = `พร้อมวนตาครบทั้ง ${count} คน + แจกฉายาตอนจบ`;
+      }
+    }
+
+    function updateDeckStats() {
+      let truths = state.customCards.filter((c) => c.type === 'truth').length;
+      let dares = state.customCards.filter((c) => c.type === 'dare').length;
+      state.selectedLevels.forEach((lvl) => {
+        truths += BASE_DECK[lvl].truth.length;
+        dares += BASE_DECK[lvl].dare.length;
+      });
+      const wilds = state.includeWild ? BASE_DECK.wild.length : 0;
+      const total = truths + dares + wilds;
+      $('selected-deck-summary').textContent = `${total} ใบ (ถาม ${truths})`;
+      $('start-cta-label').textContent = `เริ่มเกม · ${total} ใบ`;
+    }
+
+    function renderOptionPills() {
+      const stylePill = (el, on, color) => {
+        if (on) {
+          el.style.borderColor = color;
+          el.style.backgroundColor = `${color}18`;
+          el.style.color = color;
+        } else {
+          el.style.borderColor = 'var(--border)';
+          el.style.backgroundColor = 'var(--card)';
+          el.style.color = 'var(--muted-foreground)';
+        }
+      };
+      stylePill($('pill-wild'), state.includeWild, '#d97706');
+      stylePill($('pill-norepeat'), state.noRepeatTruth, '#ea580c');
+      updateDeckStats();
+    }
+
+    function renderLevelButtons() {
+      document.querySelectorAll('.level-btn').forEach((btn) => {
+        const lvl = btn.dataset.level;
+        const active = state.selectedLevels.has(lvl);
+        const check = btn.querySelector('.level-check');
+        if (active) {
+          btn.style.borderColor = LEVEL_META[lvl].color;
+          btn.style.backgroundColor = `${LEVEL_META[lvl].color}14`;
+          check.style.backgroundColor = LEVEL_META[lvl].color;
+          check.style.color = '#ffffff';
+          check.textContent = '✓';
+        } else {
+          btn.style.borderColor = 'var(--border)';
+          btn.style.backgroundColor = 'var(--card)';
+          check.style.backgroundColor = 'transparent';
+          check.style.color = 'var(--muted-foreground)';
+          check.textContent = '';
+        }
+      });
+      renderMidgameDeckPills();
+      updateDeckStats();
+    }
+
+    function renderMidgameDeckPills() {
+      const wrap = $('midgame-level-pills');
+      if (!wrap) return;
+      wrap.innerHTML = ['chill', 'juicy', 'deep', 'spicy'].map((lvl) => {
+        const active = state.selectedLevels.has(lvl);
+        const meta = LEVEL_META[lvl];
+        return `
+          <button type="button" data-mid-level="${lvl}"
+                  class="press px-2.5 py-1.5 rounded-xl border text-xs font-bold cursor-pointer"
+                  style="${active
+                    ? `border-color:${meta.color};background-color:${meta.color}18;color:${meta.color};`
+                    : 'border-color:var(--border);background-color:var(--background);color:var(--muted-foreground);'}">
+            ${meta.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function addPlayerName(raw) {
+      const name = raw.trim();
+      if (!name) return;
+      if (state.players.length >= 12) { showToast('สูงสุด 12 คนในวงครับ'); return; }
+      if (state.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
+        showToast(`มี "${name}" แล้ว`);
+        return;
+      }
+      state.players.push({ name, score: 0, truths: 0, dares: 0, penalties: 0, jokers: 2, truthStreak: 0, braveStreak: 0 });
+      SoundFX.playSoftPop();
+      renderSetupPlayers();
+    }
+
+    // =========================================================================
+    // 7. DECKS
+    // =========================================================================
+    function buildDecks() {
+      const truths = [];
+      const dares = [];
+      state.selectedLevels.forEach((lvl) => {
+        BASE_DECK[lvl].truth.forEach((text) => truths.push({ type: 'truth', level: lvl, text }));
+        BASE_DECK[lvl].dare.forEach((text) => dares.push({ type: 'dare', level: lvl, text }));
+      });
+      state.customCards.forEach((c) => {
+        if (c.type === 'truth') truths.push({ type: 'truth', level: 'custom', text: c.text });
+        else dares.push({ type: 'dare', level: 'custom', text: c.text });
+      });
+      state.decks.truth = shuffle(truths);
+      state.decks.dare = shuffle(dares);
+      state.decks.wild = state.includeWild
+        ? shuffle(BASE_DECK.wild.map((w) => ({ type: 'wild', level: 'wild', ...w })))
+        : [];
+    }
+
+    function drawFromDeck(type) {
+      if (state.decks[type].length === 0) {
+        if (type === 'wild') {
+          state.decks.wild = shuffle(BASE_DECK.wild.map((w) => ({ type: 'wild', level: 'wild', ...w })));
+        } else {
+          const list = [];
+          state.selectedLevels.forEach((lvl) => BASE_DECK[lvl][type].forEach((text) => list.push({ type, level: lvl, text })));
+          state.customCards.filter((c) => c.type === type).forEach((c) => list.push({ type, level: 'custom', text: c.text }));
+          state.decks[type] = shuffle(list);
+          showToast(`สับไพ่${type === 'truth' ? 'ถาม' : 'ท้า'}รอบใหม่แล้ว 🃏`);
+        }
+      }
+      return state.decks[type].pop();
+    }
+
+    function updateDeckCounterText() {
+      $('deck-remaining').textContent = `ถาม ${state.decks.truth.length} · ท้า ${state.decks.dare.length}`;
+    }
+
+    // =========================================================================
+    // 8. GAMEPLAY FLOW
+    // =========================================================================
+    function startGame() {
+      state.quickMode = state.players.length === 0;
+      state.turnNumber = 1;
+      state.cardDrawCount = 0;
+      state.currentPlayerIndex = 0;
+      state.quickStats = { score: 0, truths: 0, dares: 0, penalties: 0, jokers: 3, truthStreak: 0, braveStreak: 0 };
+      state.players.forEach((p) => {
+        p.score = 0; p.truths = 0; p.dares = 0; p.penalties = 0; p.jokers = 2; p.truthStreak = 0; p.braveStreak = 0;
+      });
+      buildDecks();
+      SoundFX.playCardFlip();
+      showScreen('game');
+      resetTurnView();
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function resetTurnView() {
+      stopTimer();
+      VoiceReader.stop();
+      state.cardFlipped = false;
+      state.inPenaltyMode = false;
+      state.currentCard = null;
+
+      $('active-card').classList.remove('is-flipped');
+      $('actions-choose').classList.remove('hidden');
+      $('actions-resolve').classList.add('hidden');
+      $('actions-penalty').classList.add('hidden');
+
+      const actor = getActiveActor();
+      $('round-counter').textContent = `ตาที่ ${state.turnNumber}`;
+      updateDeckCounterText();
+      $('current-player-name').textContent = state.quickMode ? `รอบที่ ${state.turnNumber}` : actor.name;
+
+      // Avatar initial & color
+      const avatar = $('player-avatar');
+      avatar.textContent = state.quickMode ? '🃏' : actor.name.slice(0, 1).toUpperCase();
+      avatar.style.backgroundColor = AVATAR_COLORS[state.currentPlayerIndex % AVATAR_COLORS.length];
+
+      $('card-back-prompt').textContent = state.quickMode ? 'แตะเพื่อจั่วไพ่!' : `ตาของ ${actor.name}`;
+
+      // Combo badge
+      const combo = $('combo-badge');
+      if (actor.braveStreak >= 2) {
+        combo.textContent = `🔥×${actor.braveStreak}`;
+        combo.classList.remove('hidden');
+      } else {
+        combo.classList.add('hidden');
+      }
+
+      // Clean inline lock on Truth button (no extra warning box!)
+      const forceDare = state.noRepeatTruth && actor.truthStreak >= 2;
+      $('btn-pick-truth').disabled = forceDare;
+      $('truth-btn-icon').textContent = forceDare ? '🔒' : '💬';
+      $('truth-btn-label').textContent = forceDare ? 'บังคับท้า 1 ตา' : 'ไพ่ถาม';
+
+      $('btn-spin-player').classList.toggle('hidden', state.quickMode || state.players.length < 2);
+      renderPlayerStrip();
+    }
+
+    function renderPlayerStrip() {
+      const strip = $('player-strip');
+      if (state.quickMode) { strip.classList.add('hidden'); return; }
+      strip.classList.remove('hidden');
+      strip.innerHTML = state.players.map((p, idx) => {
+        const cur = idx === state.currentPlayerIndex;
+        return `
+          <button type="button" data-select-player="${idx}"
+                  class="press shrink-0 px-2.5 py-1 rounded-full text-xs font-bold border flex items-center gap-1 cursor-pointer"
+                  style="${cur
+                    ? 'background-color:#0f766e;color:#fff;border-color:#0f766e;'
+                    : 'background-color:var(--card);color:var(--foreground);border-color:var(--border);'}">
+            <span>${escapeHtml(p.name)}</span>
+            <span class="opacity-75 text-[11px]">★${p.score}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function styleCardFront(card) {
+      const front = $('card-front-face');
+      const suitIcon = $('card-suit-icon');
+      const typeBadge = $('card-type-badge');
+      const levelBadge = $('card-level-badge');
+      const subnote = $('card-subnote');
+      const timerBtn = $('btn-timer-toggle');
+
+      stopTimer();
+      state.timerSeconds = 30;
+      $('timer-display').textContent = '30 วิ';
+
+      if (card.type === 'truth') {
+        front.style.background = 'linear-gradient(155deg, #0f766e 0%, #115e59 55%, #134e4a 100%)';
+        suitIcon.textContent = '💬';
+        typeBadge.textContent = 'ไพ่ถาม';
+        timerBtn.classList.add('hidden');
+        subnote.classList.add('hidden');
+        $('redraw-label').textContent = 'เปลี่ยนใบ';
+      } else if (card.type === 'dare') {
+        front.style.background = 'linear-gradient(155deg, #c2410c 0%, #9a3412 60%, #7c2d12 100%)';
+        suitIcon.textContent = '🔥';
+        typeBadge.textContent = 'ไพ่ท้า';
+        timerBtn.classList.remove('hidden');
+        subnote.classList.add('hidden');
+        $('redraw-label').textContent = 'เปลี่ยนใบ';
+      } else if (card.type === 'wild') {
+        front.style.background = 'linear-gradient(155deg, #b45309 0%, #92400e 60%, #78350f 100%)';
+        suitIcon.textContent = '⚡';
+        typeBadge.textContent = card.title || 'ไพ่พิเศษ';
+        timerBtn.classList.remove('hidden');
+        if (card.note) { subnote.textContent = card.note; subnote.classList.remove('hidden'); }
+        else subnote.classList.add('hidden');
+        $('redraw-label').textContent = 'เปลี่ยนใบ';
+      } else {
+        // Penalty rendered cleanly on card front!
+        front.style.background = 'linear-gradient(155deg, #be123c 0%, #9f1239 58%, #881337 100%)';
+        suitIcon.textContent = '😈';
+        typeBadge.textContent = 'บทลงโทษ';
+        timerBtn.classList.add('hidden');
+        subnote.textContent = 'ทำตามข้อนี้ก่อนส่งตาให้คนถัดไป';
+        subnote.classList.remove('hidden');
+        $('redraw-label').textContent = 'สุ่มโทษใหม่';
+      }
+
+      levelBadge.textContent = LEVEL_META[card.level]?.label || '🃏 พิเศษ';
+      $('card-text').textContent = card.text;
+      $('card-number-label').textContent = card.type === 'penalty' ? 'โทษ' : `#${card.number}`;
+    }
+
+    function revealCard(chosenType) {
+      let actualType = chosenType;
+      const actor = getActiveActor();
+      const forceDare = state.noRepeatTruth && actor.truthStreak >= 2;
+
+      if (chosenType === 'random') {
+        const roll = Math.random();
+        if (state.includeWild && roll < 0.24) actualType = 'wild';
+        else if (forceDare) actualType = 'dare';
+        else actualType = roll < 0.65 ? 'truth' : 'dare';
+      }
+
+      const rawCard = drawFromDeck(actualType);
+      const card = { ...rawCard, text: personalizeText(rawCard.text), number: ++state.cardDrawCount };
+      state.currentCard = card;
+      state.inPenaltyMode = false;
+      state.cardFlipped = true;
+
+      styleCardFront(card);
+      if (card.type === 'truth') SoundFX.playTruth();
+      else if (card.type === 'dare') SoundFX.playDare();
+      else SoundFX.playWild();
+
+      updateDeckCounterText();
+      $('btn-joker').disabled = actor.jokers <= 0;
+      $('joker-btn-text').textContent = actor.jokers > 0 ? `โจ๊กเกอร์ (${actor.jokers})` : 'โจ๊กเกอร์หมด';
+
+      $('active-card').classList.add('is-flipped');
+      $('actions-choose').classList.add('hidden');
+      $('actions-resolve').classList.remove('hidden');
+      $('actions-penalty').classList.add('hidden');
+
+      VoiceReader.speak(buildCardSpeechText(card, actor.name), { delayMs: 360 });
+    }
+
+    function advanceTurn() {
+      VoiceReader.stop();
+      state.turnNumber += 1;
+      if (!state.quickMode && state.players.length > 0) {
+        state.currentPlayerIndex = (state.currentPlayerIndex + 1) % state.players.length;
+      }
+      resetTurnView();
+    }
+
+    function completeCard() {
+      stopTimer();
+      VoiceReader.stop();
+      const target = state.quickMode ? state.quickStats : state.players[state.currentPlayerIndex];
+      const card = state.currentCard;
+
+      target.score += 1;
+      target.braveStreak += 1;
+      if (card.type === 'truth') {
+        target.truths += 1;
+        target.truthStreak += 1;
+      } else {
+        target.dares += 1;
+        target.truthStreak = 0;
+        if (card.bonusJoker) {
+          target.jokers += 1;
+          showToast('🎁 ได้รับโจ๊กเกอร์เพิ่ม +1 ใบ!');
+        }
+      }
+
+      SoundFX.playSuccess();
+      launchConfetti();
+      setTimeout(advanceTurn, 380);
+    }
+
+    function useJoker() {
+      const target = state.quickMode ? state.quickStats : state.players[state.currentPlayerIndex];
+      if (target.jokers <= 0) return;
+      stopTimer();
+      VoiceReader.stop();
+      target.jokers -= 1;
+      SoundFX.playSkip();
+      showToast(`🃏 ใช้โจ๊กเกอร์ข้ามฟรี (เหลือ ${target.jokers})`);
+      setTimeout(advanceTurn, 300);
+    }
+
+    function showPenaltyOnCard() {
+      stopTimer();
+      VoiceReader.stop();
+      state.inPenaltyMode = true;
+      const list = BASE_DECK.penalties;
+      const text = personalizeText(list[Math.floor(Math.random() * list.length)]);
+      state.currentCard = { type: 'penalty', level: 'penalty', text };
+
+      // Smooth re-flip transition onto the penalty card
+      $('active-card').classList.remove('is-flipped');
+      SoundFX.playPenalty();
+      setTimeout(() => {
+        styleCardFront(state.currentCard);
+        $('active-card').classList.add('is-flipped');
+        $('actions-resolve').classList.add('hidden');
+        $('actions-penalty').classList.remove('hidden');
+        VoiceReader.speak(`บทลงโทษ! ${text}`, { delayMs: 360 });
+      }, 220);
+    }
+
+    function confirmPenalty() {
+      VoiceReader.stop();
+      const target = state.quickMode ? state.quickStats : state.players[state.currentPlayerIndex];
+      target.penalties += 1;
+      target.truthStreak = 0;
+      target.braveStreak = 0;
+      SoundFX.playClick();
+      advanceTurn();
+    }
+
+    function redrawOrReroll() {
+      if (!state.currentCard) return;
+      if (state.inPenaltyMode) {
+        showPenaltyOnCard();
+        return;
+      }
+      const prevType = state.currentCard.type;
+      VoiceReader.stop();
+      SoundFX.playCardFlip();
+      $('active-card').classList.remove('is-flipped');
+      setTimeout(() => revealCard(prevType), 260);
+    }
+
+    let spinning = false;
+    function spinRandomPlayer() {
+      if (spinning || state.quickMode || state.players.length < 2) return;
+      if (state.cardFlipped) { showToast('เล่นใบนี้ให้จบก่อนนะ'); return; }
+      spinning = true;
+      let steps = 0;
+      const total = 10 + Math.floor(Math.random() * 6);
+      const timer = setInterval(() => {
+        state.currentPlayerIndex = (state.currentPlayerIndex + 1) % state.players.length;
+        SoundFX.playSpinTick(steps);
+        resetTurnView();
+        steps++;
+        if (steps >= total) {
+          clearInterval(timer);
+          spinning = false;
+          const chosen = state.players[state.currentPlayerIndex].name;
+          SoundFX.playSoftPop();
+          showToast(`🎯 สุ่มได้ ${chosen}!`);
+          VoiceReader.speak(`สุ่มได้ตาของ${chosen}`, { delayMs: 80 });
+        }
+      }, 72);
+    }
+
+    function toggleTimer() {
+      if (state.timerInterval) {
+        stopTimer();
+        SoundFX.playClick();
+        $('timer-display').textContent = `${state.timerSeconds} วิ (หยุด)`;
+        return;
+      }
+      if (state.timerSeconds <= 0) state.timerSeconds = 30;
+      SoundFX.playTick(false);
+      $('timer-display').textContent = `${state.timerSeconds} วิ`;
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds -= 1;
+        if (state.timerSeconds > 0) {
+          SoundFX.playTick(state.timerSeconds <= 5);
+          $('timer-display').textContent = `${state.timerSeconds} วิ`;
+        } else {
+          stopTimer();
+          SoundFX.playTimeUp();
+          $('timer-display').textContent = 'หมดเวลา!';
+          VoiceReader.speak('หมดเวลาแล้ว!', { delayMs: 120 });
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 9. SUMMARY
+    // =========================================================================
+    function showSummary() {
+      SoundFX.playFanfare();
+      showScreen('summary');
+      $('summary-subtitle').textContent = `${Math.max(0, state.turnNumber - 1)} ตา · จั่วไป ${state.cardDrawCount} ใบ`;
+
+      const awardsList = $('awards-list');
+      const lbList = $('leaderboard-list');
+
+      if (state.quickMode) {
+        $('awards-section').classList.add('hidden');
+        const q = state.quickStats;
+        lbList.innerHTML = `
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-2xl font-extrabold" style="color:#0d9488">${q.truths}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">ไพ่ถาม</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-2xl font-extrabold" style="color:#ea580c">${q.dares}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">ไพ่ท้า</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-2xl font-extrabold" style="color:#e11d48">${q.penalties}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">รับโทษ</div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      $('awards-section').classList.remove('hidden');
+      const sorted = [...state.players].sort((a, b) => b.score - a.score || a.penalties - b.penalties);
+      const awards = [];
+      const topDare = [...state.players].sort((a, b) => b.dares - a.dares)[0];
+      if (topDare?.dares > 0) awards.push({ icon: '🔥', title: 'สายแข็งไม่กลัวท้า', winner: topDare.name, detail: `${topDare.dares} ครั้ง` });
+      const topTruth = [...state.players].sort((a, b) => b.truths - a.truths)[0];
+      if (topTruth?.truths > 0) awards.push({ icon: '🕵️', title: 'ตอบหมดไม่มีกั๊ก', winner: topTruth.name, detail: `${topTruth.truths} ข้อ` });
+      const topPen = [...state.players].sort((a, b) => b.penalties - a.penalties)[0];
+      if (topPen?.penalties > 0) awards.push({ icon: '😈', title: 'คนบาปประจำวง', winner: topPen.name, detail: `โดนโทษ ${topPen.penalties} ครั้ง` });
+      if (awards.length === 0) awards.push({ icon: '🎉', title: 'เพิ่งเริ่มอุ่นเครื่อง', winner: 'ทั้งแก๊ง', detail: 'เล่นต่ออีกนิดเพื่อรับฉายา' });
+
+      awardsList.innerHTML = awards.map((a) => `
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[var(--background)] flex items-center justify-center text-xl shrink-0">${a.icon}</div>
+          <div class="min-w-0 flex-1">
+            <div class="text-[11px] font-bold text-[var(--muted-foreground)]">${a.title}</div>
+            <div class="text-sm font-extrabold truncate">${escapeHtml(a.winner)} <span class="font-normal text-xs text-[var(--muted-foreground)]">· ${a.detail}</span></div>
+          </div>
+        </div>`).join('');
+
+      lbList.innerHTML = sorted.map((p, idx) => `
+        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center font-extrabold shrink-0"
+                  style="${idx === 0 ? 'background-color:#f59e0b;color:#fff;' : 'background-color:var(--background);'}">${idx + 1}</span>
+            <span class="font-bold text-sm truncate">${escapeHtml(p.name)}</span>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0 text-[var(--muted-foreground)]">
+            <span>💬${p.truths}</span>
+            <span>🔥${p.dares}</span>
+            <span>😈${p.penalties}</span>
+            <span class="font-extrabold text-[var(--foreground)] px-2 py-0.5 rounded-lg bg-[var(--background)]">${p.score}</span>
+          </div>
+        </div>`).join('');
+    }
+
+    // =========================================================================
+    // 10. MENU MODAL (TABS, VOICE, CUSTOM CARDS, MIDGAME DECK)
+    // =========================================================================
+    function openMenu(tab = 'voice') {
+      state.activeMenuTab = tab;
+      document.querySelectorAll('.menu-tab').forEach((btn) => {
+        const active = btn.dataset.menuTab === tab;
+        btn.style.backgroundColor = active ? 'var(--card)' : 'transparent';
+        btn.style.color = active ? 'var(--foreground)' : 'var(--muted-foreground)';
+      });
+      document.querySelectorAll('.menu-panel').forEach((p) => p.classList.add('hidden'));
+      $(`tab-${tab}`).classList.remove('hidden');
+      if (tab === 'voice') {
+        populateVoiceSelect(VoiceReader.getThaiVoices(), VoiceReader.getCurrentVoice());
+        renderMidgameDeckPills();
+      } else if (tab === 'custom') {
+        renderCustomCardsList();
+      }
+      $('modal-menu').classList.remove('hidden');
+    }
+
+    function populateVoiceSelect(voices, current) {
+      const sel = $('voice-select');
+      const note = $('voice-quality-note');
+      if (!sel) return;
+      if (!voices || voices.length === 0) {
+        sel.innerHTML = `<option value="">เสียงภาษาไทยเริ่มต้นของระบบ</option>`;
+        note.textContent = 'ใช้เสียงภาษาไทยเริ่มต้นในเครื่อง';
+        return;
+      }
+      sel.innerHTML = voices.map((v) => {
+        const badge = VoiceReader.isNaturalVoice(v) ? '⭐ ' : '';
+        const selected = current && v.voiceURI === current.voiceURI ? 'selected' : '';
+        return `<option value="${escapeHtml(v.voiceURI)}" ${selected}>${badge}${escapeHtml(v.name)}</option>`;
+      }).join('');
+      const active = current || voices[0];
+      note.textContent = VoiceReader.isNaturalVoice(active)
+        ? `✨ กำลังใช้เสียงโทนธรรมชาติ (${active.name})`
+        : `แนะนำ: เปิดผ่าน Microsoft Edge หรือโหลดเสียง Siri/Enhanced ในเครื่องเพื่อให้เสียงเนียนขึ้น`;
+    }
+
+    VoiceReader.setVoicesListener(populateVoiceSelect);
+
+    function renderCustomCardsList() {
+      const list = $('custom-cards-list');
+      $('custom-count-label').textContent = `${state.customCards.length} ใบ`;
+      if (state.customCards.length === 0) {
+        list.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] text-center py-2">ยังไม่มีไพ่ที่เพิ่มไว้</p>`;
+        return;
+      }
+      list.innerHTML = state.customCards.map((c) => `
+        <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs">
+          <div class="min-w-0">
+            <span class="font-bold mr-1" style="color:${c.type === 'truth' ? '#0d9488' : '#ea580c'}">${c.type === 'truth' ? 'ถาม:' : 'ท้า:'}</span>
+            <span class="break-words">${escapeHtml(c.text)}</span>
+          </div>
+          <button type="button" data-delete-custom="${c.id}" class="text-[var(--muted-foreground)] hover:text-red-500 font-bold px-1 cursor-pointer">✕</button>
+        </div>`).join('');
+    }
+
+    // =========================================================================
+    // 11. EVENT BINDINGS
+    // =========================================================================
+    $('btn-home').addEventListener('click', () => {
+      SoundFX.playClick();
+      showScreen('setup');
+      renderSetupPlayers();
+      renderLevelButtons();
+    });
+
+    $('btn-voice-toggle').addEventListener('click', () => {
+      const on = VoiceReader.toggle();
+      SoundFX.playClick();
+      $('voice-icon').textContent = on ? '🗣️' : '🤐';
+      showToast(on ? '🗣️ เปิดเสียงอ่านแล้ว' : '🤐 ปิดเสียงอ่านแล้ว');
+    });
+
+    $('btn-sfx-toggle').addEventListener('click', () => {
+      const on = SoundFX.toggle();
+      $('sfx-icon').textContent = on ? '🔊' : '🔇';
+      showToast(on ? '🔊 เปิดเสียงเอฟเฟกต์แล้ว' : '🔇 ปิดเสียงเอฟเฟกต์แล้ว');
+    });
+
+    $('btn-menu').addEventListener('click', () => {
+      SoundFX.playClick();
+      openMenu(state.activeMenuTab);
+    });
+
+    $('btn-close-menu').addEventListener('click', () => {
+      SoundFX.playClick();
+      $('modal-menu').classList.add('hidden');
+    });
+
+    $('modal-menu').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-menu') {
+        SoundFX.playClick();
+        $('modal-menu').classList.add('hidden');
+      }
+    });
+
+    document.querySelectorAll('.menu-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        SoundFX.playClick();
+        openMenu(btn.dataset.menuTab);
+      });
+    });
+
+    $('btn-quick-test').addEventListener('click', () => {
+      if (!SoundFX.isEnabled()) { SoundFX.toggle(); $('sfx-icon').textContent = '🔊'; }
+      SoundFX.playWild();
+      VoiceReader.speak('พร้อมเปิดวงแล้ว! เสียงโทนสบายหูพร้อมลุยครับ', { force: true, delayMs: 260 });
+      showToast('🎵 กำลังทดสอบเสียงสบายหู...');
+    });
+
+    // Lobby controls
+    $('player-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = $('player-input');
+      addPlayerName(input.value);
+      input.value = '';
+      input.focus();
+    });
+
+    $('player-chips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove-player]');
+      if (!btn) return;
+      state.players.splice(Number(btn.dataset.removePlayer), 1);
+      SoundFX.playClick();
+      renderSetupPlayers();
+    });
+
+    $('btn-sample-players').addEventListener('click', () => {
+      state.players = ['บาส', 'มินท์', 'เจ', 'พลอย'].map((name) => ({
+        name, score: 0, truths: 0, dares: 0, penalties: 0, jokers: 2, truthStreak: 0, braveStreak: 0
+      }));
+      SoundFX.playSoftPop();
+      renderSetupPlayers();
+    });
+
+    $('btn-clear-players').addEventListener('click', () => {
+      state.players = [];
+      SoundFX.playClick();
+      renderSetupPlayers();
+    });
+
+    $('level-selector').addEventListener('click', (e) => {
+      const btn = e.target.closest('.level-btn');
+      if (!btn) return;
+      const lvl = btn.dataset.level;
+      if (state.selectedLevels.has(lvl)) {
+        if (state.selectedLevels.size === 1) {
+          btn.classList.add('anim-nudge');
+          setTimeout(() => btn.classList.remove('anim-nudge'), 300);
+          SoundFX.playSkip();
+          showToast('ต้องเลือกอย่างน้อย 1 ชุด');
+          return;
+        }
+        state.selectedLevels.delete(lvl);
+      } else {
+        state.selectedLevels.add(lvl);
+      }
+      SoundFX.playClick();
+      renderLevelButtons();
+    });
+
+    // Mid-game deck hot-swap
+    $('midgame-level-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-mid-level]');
+      if (!btn) return;
+      const lvl = btn.dataset.midLevel;
+      if (state.selectedLevels.has(lvl)) {
+        if (state.selectedLevels.size === 1) { showToast('ต้องเหลืออย่างน้อย 1 ชุด'); SoundFX.playSkip(); return; }
+        state.selectedLevels.delete(lvl);
+      } else {
+        state.selectedLevels.add(lvl);
+      }
+      buildDecks();
+      updateDeckCounterText();
+      SoundFX.playSoftPop();
+      renderLevelButtons();
+      showToast('อัปเดตสำรับกลางเกมแล้ว!');
+    });
+
+    $('pill-wild').addEventListener('click', () => {
+      state.includeWild = !state.includeWild;
+      SoundFX.playClick();
+      renderOptionPills();
+    });
+
+    $('pill-norepeat').addEventListener('click', () => {
+      state.noRepeatTruth = !state.noRepeatTruth;
+      SoundFX.playClick();
+      renderOptionPills();
+    });
+
+    $('btn-start-game').addEventListener('click', startGame);
+
+    // Card Stage controls
+    $('card-back-face').addEventListener('click', () => { if (!state.cardFlipped) revealCard('random'); });
+    $('btn-pick-truth').addEventListener('click', () => revealCard('truth'));
+    $('btn-pick-dare').addEventListener('click', () => revealCard('dare'));
+    $('btn-pick-random').addEventListener('click', () => revealCard('random'));
+
+    $('btn-read-aloud').addEventListener('click', () => {
+      if (!state.currentCard) return;
+      SoundFX.playClick();
+      if (VoiceReader.isSpeaking()) VoiceReader.stop();
+      else VoiceReader.speak(buildCardSpeechText(state.currentCard, getActiveActor().name), { force: true, delayMs: 60 });
+    });
+
+    $('btn-done').addEventListener('click', completeCard);
+    $('btn-joker').addEventListener('click', useJoker);
+    $('btn-penalty').addEventListener('click', showPenaltyOnCard);
+    $('btn-penalty-confirm').addEventListener('click', confirmPenalty);
+    $('btn-redraw').addEventListener('click', redrawOrReroll);
+    $('btn-timer-toggle').addEventListener('click', toggleTimer);
+    $('btn-spin-player').addEventListener('click', spinRandomPlayer);
+    $('btn-end-game').addEventListener('click', showSummary);
+
+    // Soundboard
+    document.querySelectorAll('.sfx-pad').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.sfx;
+        if (t === 'busted') { SoundFX.playBusted(); popFloatingEmoji('🔔', btn); }
+        else if (t === 'shock') { SoundFX.playShock(); popFloatingEmoji('😮', btn); }
+        else if (t === 'drum') { SoundFX.playDrumBaDumTss(); popFloatingEmoji('🥁', btn); }
+        else if (t === 'clap') { SoundFX.playClapCheer(); popFloatingEmoji('✨', btn); }
+      });
+    });
+
+    $('player-strip').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-select-player]');
+      if (!btn) return;
+      if (state.cardFlipped) { showToast('เล่นใบนี้ให้จบก่อนนะ'); return; }
+      state.currentPlayerIndex = Number(btn.dataset.selectPlayer);
+      SoundFX.playClick();
+      resetTurnView();
+    });
+
+    // Summary
+    $('btn-resume-game').addEventListener('click', () => { SoundFX.playClick(); showScreen('game'); resetTurnView(); });
+    $('btn-new-game').addEventListener('click', () => { SoundFX.playClick(); showScreen('setup'); renderSetupPlayers(); renderLevelButtons(); });
+
+    // Voice & Custom Card settings
+    $('voice-select').addEventListener('change', (e) => {
+      VoiceReader.setSelectedVoice(e.target.value);
+      SoundFX.playClick();
+      populateVoiceSelect(VoiceReader.getThaiVoices(), VoiceReader.getCurrentVoice());
+    });
+    $('voice-rate').addEventListener('input', (e) => {
+      VoiceReader.setRate(e.target.value);
+      $('voice-rate-val').textContent = `${Number(e.target.value).toFixed(2)}x`;
+    });
+    $('voice-pitch').addEventListener('input', (e) => {
+      VoiceReader.setPitch(e.target.value);
+      $('voice-pitch-val').textContent = Number(e.target.value).toFixed(2);
+    });
+    $('btn-voice-preview').addEventListener('click', () => {
+      SoundFX.playSoftPop();
+      VoiceReader.speak('ตาของบาสนะ! ได้ไพ่ถาม! ข้ออ้างโดดเรียนที่เนียนที่สุดที่แกเคยใช้คืออะไร?', { force: true, delayMs: 80 });
+    });
+
+    $('custom-card-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = $('custom-card-text').value.trim();
+      if (!text) return;
+      const type = document.querySelector('input[name="customType"]:checked').value;
+      state.customCards.push({ id: String(Date.now()), type, text });
+      if (!screens.game.classList.contains('hidden')) {
+        state.decks[type].push({ type, level: 'custom', text });
+        state.decks[type] = shuffle(state.decks[type]);
+        updateDeckCounterText();
+      } else {
+        updateDeckStats();
+      }
+      $('custom-card-text').value = '';
+      SoundFX.playSuccess();
+      renderCustomCardsList();
+      showToast('✨ เพิ่มไพ่เข้าสำรับแล้ว!');
+    });
+
+    $('custom-cards-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-delete-custom]');
+      if (!btn) return;
+      state.customCards = state.customCards.filter((c) => c.id !== btn.dataset.deleteCustom);
+      SoundFX.playClick();
+      renderCustomCardsList();
+      updateDeckStats();
+    });
+
+    $('btn-theme-toggle').addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.dataset.theme === 'dark' || (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.dataset.theme = isDark ? 'light' : 'dark';
+      SoundFX.playClick();
+      showToast(isDark ? '☀️ เปลี่ยนเป็นโหมดสว่างแล้ว' : '🌙 เปลี่ยนเป็นโหมดกลางคืนแล้ว');
+    });
+
+    // Init
+    renderSetupPlayers();
+    renderLevelButtons();
+    renderOptionPills();
+  </script>
+</body>
+</html>
